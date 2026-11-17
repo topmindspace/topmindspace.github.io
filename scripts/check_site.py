@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check static navigation, legacy entry points, and translation coverage."""
+"""Check static navigation, translation coverage, legacy URLs, and DSH covers."""
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -14,8 +14,11 @@ PAGES = (
     "tms-skills/style-gallery.html",
 )
 LEGACY_IDS = {
-    "index.html": {"projects", "knowledge", "topmind", "obsidian", "skills", "create", "writing", "presentation", "about"},
-    "presentation/index.html": {"dense", "simple", "beautify", "install"},
+    "index.html": {
+        "projects", "topmind", "knowledge", "obsidian", "skills", "recreations", "dsh",
+        "index", "create", "writing", "handoff", "presentation", "research", "bots", "about",
+    },
+    "presentation/index.html": {"modes", "styles", "dense", "simple", "beautify", "install"},
 }
 
 
@@ -26,6 +29,8 @@ class Page(HTMLParser):
         self.links = set()
         self.keys = set()
         self.references = set()
+        self.images = {}
+        self.open_link = None
         self.redirect = None
         self.feed(path.read_text(encoding="utf-8"))
 
@@ -38,14 +43,20 @@ class Page(HTMLParser):
 
         self.links.update(attrs[key] for key in ("href", "src") if key in attrs)
         if tag == "a" and (href := attrs.get("href")):
+            self.open_link = href
             url = urlsplit(href)
             if url.netloc:
                 assert attrs.get("target") == "_blank", f"External link must open in a new tab: {href}"
                 assert "noopener" in attrs.get("rel", "").split(), f"External link lacks noopener: {href}"
             else:
                 assert attrs.get("target") != "_blank", f"Local link opens in a new tab: {href}"
+        if tag == "img" and (source := attrs.get("src")):
+            assert "alt" in attrs, f"Image lacks alt attribute: {source}"
+            self.images[source] = (attrs, self.open_link)
         for key in ("aria-labelledby", "aria-controls"):
             self.references.update(attrs.get(key, "").split())
+        if copy_source := attrs.get("data-copy"):
+            self.references.add(copy_source)
 
         if key := attrs.get("data-i18n"):
             self.keys.add(key)
@@ -57,6 +68,21 @@ class Page(HTMLParser):
             self.redirect = attrs["content"].partition("url=")[2]
             self.links.add(self.redirect)
 
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.open_link = None
+
+
+def check_dsh_covers(home):
+    for plugin in ("super-kanban", "super-mind"):
+        cover = f"assets/img/work/{plugin}-cover.webp"
+        assert cover in home.images, f"Missing DSH repository cover: {cover}"
+        image, link = home.images[cover]
+        assert image.get("alt", "").strip(), f"Missing description for {cover}"
+        assert int(image["width"]) * 2 == int(image["height"]) * 5, f"DSH cover should be 5:2: {cover}"
+        project = f"https://topmindspace.github.io/dsh-{plugin}/"
+        assert link == project, f"DSH cover should link to {project}"
+
 
 def check_site():
     pages = {name: Page(ROOT / name) for name in PAGES}
@@ -67,7 +93,7 @@ def check_site():
         assert all(isinstance(value, str) and value.strip() for value in locale.values()), f"{lang}: empty translation"
 
     for name, page in pages.items():
-        assert page.references <= page.ids, f"{name}: invalid ARIA IDs {page.references - page.ids}"
+        assert page.references <= page.ids, f"{name}: invalid element references {page.references - page.ids}"
         assert LEGACY_IDS.get(name, set()) <= page.ids, f"{name}: legacy anchor removed"
         if name.startswith("tms-skills/"):
             assert page.redirect == "/presentation/", f"{name}: legacy redirect changed"
@@ -89,7 +115,8 @@ def check_site():
                 target_page = pages[target.resolve().relative_to(ROOT).as_posix()]
                 assert unquote(url.fragment) in target_page.ids, f"{name}: missing fragment {link}"
 
-    print(f"Site checks passed for {len(pages)} pages and {len(used_keys)} translation keys")
+    check_dsh_covers(pages["index.html"])
+    print(f"Site checks passed for {len(pages)} pages, {len(used_keys)} translation keys and both DSH covers")
 
 
 if __name__ == "__main__":

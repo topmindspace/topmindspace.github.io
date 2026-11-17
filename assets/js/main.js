@@ -1,102 +1,102 @@
 (() => {
-    const root = document.documentElement;
-
-    function initTheme() {
-        const toggle = document.getElementById('themeToggle');
-        if (!toggle) return;
-        const media = matchMedia('(prefers-color-scheme: dark)');
-        let saved;
-        try { saved = localStorage.getItem('topmind-theme'); } catch {}
-        let manual = saved === 'light' || saved === 'dark';
-
-        function apply(theme) {
-            root.dataset.theme = theme;
-            toggle.setAttribute('aria-pressed', String(theme === 'dark'));
-            document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#161a14' : '#f7f7ef';
-        }
-
-        apply(manual ? saved : media.matches ? 'dark' : 'light');
-        media.addEventListener('change', (event) => {
-            if (!manual) apply(event.matches ? 'dark' : 'light');
-        });
-        toggle.addEventListener('click', () => {
-            const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-            manual = true;
-            apply(theme);
-            try { localStorage.setItem('topmind-theme', theme); } catch {}
-        });
-    }
-
     function initLanguage() {
         const toggle = document.getElementById('langToggle');
         if (!toggle || typeof I18n === 'undefined') return;
 
         async function change(load) {
-            toggle.disabled = true;
+            toggle.setAttribute('aria-busy', 'true');
             try {
                 await load();
             } catch (error) {
                 console.error(error);
             } finally {
-                toggle.disabled = false;
+                toggle.removeAttribute('aria-busy');
             }
         }
 
+        toggle.hidden = false;
         change(I18n.init);
         toggle.addEventListener('click', () => {
+            if (toggle.hasAttribute('aria-busy')) return;
             change(() => I18n.apply(I18n.getLang() === 'zh' ? 'en' : 'zh'));
         });
     }
 
     function initNav() {
-        const nav = document.getElementById('nav');
+        const header = document.getElementById('nav');
+        const nav = document.getElementById('navLinks');
         const burger = document.getElementById('navBurger');
-        if (!nav || !burger) return;
+        if (!header || !nav || !burger) return;
 
-        function setMenu(open) {
-            nav.classList.toggle('is-open', open);
+        const mobile = matchMedia('(max-width: 780px)');
+        let open = false;
+
+        function setMenu(nextOpen) {
+            open = nextOpen;
+            header.classList.toggle('is-open', open);
             burger.setAttribute('aria-expanded', String(open));
-            const english = root.lang === 'en';
-            const labels = english ? ['Open menu', 'Close menu'] : ['打开菜单', '关闭菜单'];
-            burger.setAttribute('aria-label', labels[Number(open)]);
+            burger.setAttribute('aria-label', open ? burger.dataset.closeLabel : burger.dataset.openLabel);
         }
 
-        burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
-        document.addEventListener('i18n:applied', () => setMenu(nav.classList.contains('is-open')));
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-                setMenu(false);
-                burger.focus();
-            }
+        header.dataset.menuReady = '';
+        burger.hidden = false;
+        burger.addEventListener('click', () => {
+            setMenu(!open);
+            if (open) nav.querySelector('.nav__link')?.focus({ preventScroll: true });
+        });
+        mobile.addEventListener('change', () => setMenu(false));
+        document.addEventListener('i18n:applied', () => setMenu(open));
+        document.addEventListener('click', (event) => {
+            if (open && !header.contains(event.target)) setMenu(false);
+        });
+        document.addEventListener('focusin', (event) => {
+            if (open && !header.contains(event.target)) setMenu(false);
+        });
+        header.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || !open) return;
+            setMenu(false);
+            burger.focus();
         });
 
-        const localLinks = [];
-        nav.querySelectorAll('.nav__link').forEach((link) => {
+        const sections = [];
+        for (const link of nav.querySelectorAll('.nav__link')) {
             const href = link.getAttribute('href');
             const target = href.startsWith('#') ? document.getElementById(href.slice(1)) : null;
-            if (target) localLinks.push({ link, target });
+            if (target) sections.push({ link, target });
 
-            link.addEventListener('click', () => {
-                if (nav.classList.contains('is-open') && target) {
-                    target.focus({ preventScroll: true });
-                }
+            link.addEventListener('click', (event) => {
+                if (!open || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 setMenu(false);
+                target?.focus({ preventScroll: true });
             });
-        });
+        }
 
-        if (!localLinks.length || !('IntersectionObserver' in window)) return;
-        const observer = new IntersectionObserver((entries) => {
-            const visible = entries.find((entry) => entry.isIntersecting);
-            if (visible) {
-                localLinks.forEach(({ link, target }) => {
-                    if (target === visible.target) link.setAttribute('aria-current', 'location');
-                    else link.removeAttribute('aria-current');
-                });
-            } else if (window.scrollY < localLinks[0].target.offsetTop - 90) {
-                localLinks.forEach(({ link }) => link.removeAttribute('aria-current'));
-            }
-        }, { rootMargin: '-18% 0px -72%' });
-        localLinks.forEach(({ target }) => observer.observe(target));
+        if (!sections.length) return;
+        const fromBottom = sections.slice().reverse();
+        let current;
+        let frame;
+
+        function updateCurrent() {
+            frame = undefined;
+            const line = header.getBoundingClientRect().bottom + 34;
+            const visible = fromBottom.find(({ target }) => target.getBoundingClientRect().top <= line);
+            const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+            const next = (visible && atBottom ? fromBottom[0] : visible)?.link;
+            if (next === current) return;
+            current?.removeAttribute('aria-current');
+            next?.setAttribute('aria-current', 'location');
+            current = next;
+        }
+
+        function scheduleUpdate() {
+            frame ??= requestAnimationFrame(updateCurrent);
+        }
+
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
+        window.addEventListener('resize', scheduleUpdate);
+        window.addEventListener('pageshow', scheduleUpdate);
+        document.addEventListener('i18n:applied', scheduleUpdate);
+        updateCurrent();
     }
 
     function fallbackCopy(text) {
@@ -119,33 +119,33 @@
     }
 
     function initCopy() {
-        const toast = document.getElementById('toast');
-        if (!toast) return;
-        let timer;
-        document.querySelectorAll('[data-copy]').forEach((button) => {
+        const status = document.getElementById('copyStatus');
+        if (!status) return;
+
+        for (const button of document.querySelectorAll('[data-copy]')) {
+            const source = document.getElementById(button.dataset.copy);
+            if (!source) continue;
+            button.hidden = false;
             button.addEventListener('click', async () => {
-                const text = button.dataset.copy;
-                let copied = false;
+                if (button.hasAttribute('aria-busy')) return;
+                button.setAttribute('aria-busy', 'true');
+                status.textContent = '';
+                const text = source.textContent.trim();
+                let copied;
                 try {
                     await navigator.clipboard.writeText(text);
                     copied = true;
                 } catch {
                     copied = fallbackCopy(text);
+                } finally {
+                    button.removeAttribute('aria-busy');
                 }
-                const english = root.lang === 'en';
-                toast.classList.add('is-visible');
-                toast.textContent = copied
-                    ? (english ? 'Copied' : '已复制')
-                    : (english ? 'Select the command to copy it' : '请选中命令后手动复制');
-                clearTimeout(timer);
-                timer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
+                status.textContent = copied ? status.dataset.success : status.dataset.failure;
             });
-        });
+        }
     }
 
-    root.classList.add('js');
-    initTheme();
-    initLanguage();
     initNav();
+    initLanguage();
     initCopy();
 })();

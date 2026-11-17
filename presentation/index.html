@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title data-i18n="pp_meta_title">Topmind Presentation｜HTML 幻灯片与可编辑 PPTX</title>
   <meta name="description" data-i18n-meta="content:pp_meta_description" content="Topmind Presentation 做正式商务演示：台上演示、研究报告、架构说明。日常交付可翻页 HTML，需要时导出可编辑 PPTX，12 套风格。">
   <meta name="author" content="TopMindSpace">
@@ -49,29 +50,35 @@
             <a href="../" class="wordmark"><span class="mark" aria-hidden="true">✳</span>topmindspace</a>
             <nav class="topbar__links" id="navLinks" data-i18n-attr="aria-label:nav_aria_label" aria-label="主导航">
                 <a class="nav__link" href="../#projects" data-i18n="nav_projects">开源项目</a>
+                <a class="nav__link" href="../#dsh-plugins" data-i18n="nav_dsh">DSH 插件</a>
                 <a class="nav__link" href="../#index" data-i18n="nav_index">方法与技能</a>
                 <a class="nav__link" href="../#bots" data-i18n="nav_bots">Grok Bots</a>
             </nav>
             <div class="topbar__actions">
                 <a class="topbar__github" href="https://github.com/topmindspace" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                <button class="icon-btn" id="langToggle" type="button" aria-label="切换到英文"><span id="langCurrent">EN</span></button>
-                <button class="icon-btn" id="themeToggle" type="button" data-i18n-attr="aria-label:theme_aria" aria-label="深色模式" aria-pressed="false"><span aria-hidden="true" class="when-light">☾</span><span aria-hidden="true" class="when-dark">☀</span></button>
-                <button class="icon-btn topbar__burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="打开菜单"><span aria-hidden="true">☰</span></button>
+                <button class="icon-btn" id="langToggle" type="button" hidden aria-label="切换到英文"><span id="langCurrent">EN</span></button>
+                <button class="icon-btn" id="themeToggle" type="button" hidden data-i18n-attr="aria-label:theme_aria" aria-label="深色模式" aria-pressed="false"><span aria-hidden="true" class="when-light">☾</span><span aria-hidden="true" class="when-dark">☀</span></button>
+                <button class="icon-btn topbar__burger" id="navBurger" type="button" hidden data-open-label="打开菜单" data-close-label="关闭菜单" data-i18n-attr="data-open-label:menu_open;data-close-label:menu_close" aria-expanded="false" aria-controls="navLinks" aria-label="打开菜单"><span aria-hidden="true">☰</span></button>
             </div>
         </div>
     </header>
 
     <main id="main" tabindex="-1">
         <section class="detail-hero" aria-labelledby="pp-title">
-            <div class="wrap">
-                <a class="text-link text-link--muted" href="../" data-i18n="pp_back">← 返回首页</a>
-                <p class="eyebrow">Topmind Presentation · <a class="text-link" href="https://github.com/topmindspace/topmind-presentation/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="link_latest">查看最新发布 ↗</a></p>
-                <h1 id="pp-title" class="display" data-i18n="pp_title">可翻页的 HTML，可编辑的 PPTX。</h1>
-                <p class="lede" data-i18n="pp_lede">把材料做成可翻页的单文件 HTML。需要继续改版式时，从同一份内容导出可编辑 PPTX。也能为已有演示文稿重新排版。</p>
-                <div class="actions">
-                    <a class="btn btn--primary" href="#install" data-i18n="pp_cta_install">安装</a>
-                    <a class="btn btn--outline" href="https://github.com/topmindspace/topmind-presentation" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta_github">在 GitHub 上查看</a>
+            <div class="wrap detail-hero__inner">
+                <div class="detail-hero__copy">
+                    <a class="text-link text-link--muted" href="../" data-i18n="pp_back">← 返回首页</a>
+                    <p class="eyebrow">Topmind Presentation · <a class="text-link" href="https://github.com/topmindspace/topmind-presentation/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="link_latest">查看最新发布 ↗</a></p>
+                    <h1 id="pp-title" class="display" data-i18n="pp_title">可翻页的 HTML，可编辑的 PPTX。</h1>
+                    <p class="lede" data-i18n="pp_lede">把材料做成可翻页的单文件 HTML。需要继续改版式时，从同一份内容导出可编辑 PPTX。也能为已有演示文稿重新排版。</p>
+                    <div class="actions">
+                        <a class="btn btn--primary" href="#install" data-i18n="pp_cta_install">安装</a>
+                        <a class="btn btn--outline" href="https://github.com/topmindspace/topmind-presentation" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta_github">在 GitHub 上查看</a>
+                    </div>
                 </div>
+                <figure class="shot detail-hero__preview">
+                    <img src="../assets/img/presentation/sample-presentation.jpg" width="1280" height="720" fetchpriority="high" data-i18n-attr="alt:pres_sample_a_alt" alt="演示模式样张：business-blue 风格的企业智能体采纳率趋势图">
+                </figure>
                 <nav class="detail-nav" data-i18n-attr="aria-label:detail_nav" aria-label="页内导航">
                     <a class="text-link" href="#modes" data-i18n="pp_modes_eyebrow">三种成稿</a>
                     <a class="text-link" href="#styles" data-i18n="pp_styles_eyebrow">12 套风格</a>
@@ -79,9 +86,6 @@
                     <a class="text-link" href="#simple" data-i18n="pp_simple_eyebrow">简单版式</a>
                     <a class="text-link" href="#beautify" data-i18n="pp_beautify_eyebrow">已有 PPT 美化</a>
                 </nav>
-                <figure class="shot">
-                    <img src="../assets/img/presentation/sample-presentation.jpg" width="1280" height="720" fetchpriority="high" data-i18n-attr="alt:pres_sample_a_alt" alt="演示模式样张：business-blue 风格的封面页">
-                </figure>
             </div>
         </section>
 
@@ -90,12 +94,12 @@
                 <div class="section__head">
                     <span class="eyebrow" data-i18n="pp_modes_eyebrow">三种成稿</span>
                     <h2 id="modes-title" class="headline" data-i18n="pp_modes_title">先定模式，再写页。</h2>
-                    <p class="body" data-i18n="pp_modes_lead">下面三张是仓库自带的示例报告首页。</p>
+                    <p class="body" data-i18n="pp_modes_lead">下面三张来自仓库的演示、研究和架构样张。</p>
                 </div>
                 <ul class="samples">
-                    <li><figure class="shot"><img src="../assets/img/presentation/sample-presentation.jpg" width="1280" height="720" loading="lazy" data-i18n-attr="alt:pres_sample_a_alt" alt="演示模式样张：business-blue 风格的封面页"><figcaption><strong data-i18n="pp_mode_a_t">A · 演示</strong><span data-i18n="pp_mode_a_d">台上讲的演示，每屏一个主张。</span></figcaption></figure></li>
-                    <li><figure class="shot"><img src="../assets/img/presentation/sample-report.jpg" width="1280" height="720" loading="lazy" data-i18n-attr="alt:pres_sample_b_alt" alt="研究模式样张：mckinsey 风格的封面页"><figcaption><strong data-i18n="pp_mode_b_t">B · 研究</strong><span data-i18n="pp_mode_b_d">研究报告，图表带来源和结论条。</span></figcaption></figure></li>
-                    <li><figure class="shot"><img src="../assets/img/presentation/sample-architecture.jpg" width="1280" height="720" loading="lazy" data-i18n-attr="alt:pres_sample_c_alt" alt="架构模式样张：graphite-dark 风格的封面页"><figcaption><strong data-i18n="pp_mode_c_t">C · 架构</strong><span data-i18n="pp_mode_c_d">架构说明，以拓扑、泳道和分层图为主。</span></figcaption></figure></li>
+                    <li><figure class="shot"><img src="../assets/img/presentation/sample-presentation.jpg" width="1280" height="720" loading="lazy" data-i18n-attr="alt:pres_sample_a_alt" alt="演示模式样张：business-blue 风格的企业智能体采纳率趋势图"><figcaption><strong data-i18n="pp_mode_a_t">A · 演示</strong><span data-i18n="pp_mode_a_d">台上讲的演示，每屏一个主张。</span></figcaption></figure></li>
+                    <li><figure class="shot"><img src="../assets/img/presentation/sample-report.jpg" width="1280" height="720" loading="lazy" data-i18n-attr="alt:pres_sample_b_alt" alt="研究模式样张：mckinsey 风格的各业务域价值对比图"><figcaption><strong data-i18n="pp_mode_b_t">B · 研究</strong><span data-i18n="pp_mode_b_d">研究报告，图表带来源和结论条。</span></figcaption></figure></li>
+                    <li><figure class="shot"><img src="../assets/img/presentation/sample-architecture.jpg" width="1280" height="720" loading="lazy" data-i18n-attr="alt:pres_sample_c_alt" alt="架构模式样张：graphite-dark 风格的四层架构与横切护栏"><figcaption><strong data-i18n="pp_mode_c_t">C · 架构</strong><span data-i18n="pp_mode_c_d">架构说明，以拓扑、泳道和分层图为主。</span></figcaption></figure></li>
                 </ul>
             </div>
         </section>
@@ -182,9 +186,10 @@
                     </div>
                     <div>
                         <div class="cmd">
-                            <pre><code>npx @topmindspace/topmind-presentation install</code></pre>
-                            <button class="icon-btn copy-btn" type="button" data-copy="npx @topmindspace/topmind-presentation install" data-i18n="copy_label" data-i18n-attr="aria-label:copy_aria" aria-label="复制安装命令">复制</button>
+                            <pre><code id="install-command">npx @topmindspace/topmind-presentation install</code></pre>
+                            <button class="icon-btn copy-btn" type="button" hidden data-copy="install-command" data-i18n="copy_label" data-i18n-attr="aria-label:copy_aria" aria-label="复制安装命令">复制</button>
                         </div>
+                        <p class="copy-status" id="copyStatus" role="status" data-success="已复制安装命令" data-failure="请选中命令后手动复制" data-i18n-attr="data-success:copy_success;data-failure:copy_failure"></p>
                         <p class="note" data-i18n="pres_note">需要 Node.js 18+（npx 安装和导出 PPTX 都用它）。HTML 只用 Python 标准库。也可用 Release zip 或 git clone，见 README。</p>
                         <dl class="facts">
                             <div class="facts__row"><dt data-i18n="lbl_for">适合谁</dt><dd data-i18n="pres_for">要做汇报、研究报告或架构说明的人。</dd></div>
@@ -213,8 +218,6 @@
             </nav>
         </div>
     </footer>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="../assets/js/i18n.js" defer></script>
     <script src="../assets/js/main.js" defer></script>

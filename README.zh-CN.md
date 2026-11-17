@@ -6,12 +6,13 @@ topmindspace 的个人项目站，公开分享对 AI / SI、科技与知识的�
 
 ## 信息架构
 
-- **首页**从个人方向进入。开源代表作并列展示 Topmind Desktop、AI 复刻和 DSH 任务看板。Desktop 卡内可以直达 Obsidian 社区安装页和 Agent 技能。
-- **Grok Bots**介绍 X Pulse 的个人回放与公共话题热度。两个入口直达各自的 x.ai 页面。
-- **方法与技能**收录写作、Handoff、演示和研究工具。前三项可展开查看子技能、交接流程或样张。
+- **首页**从个人方向进入。**开源代表作**采用双列展示 Topmind Desktop（内含 Obsidian 插件、Agent 技能与 VS Code 笔记助手入口）和 Awesome AI Recreations。
+- **DSH 插件生态**采用双列展示 Super Kanban 与 Super Mind 的仓库封面图，提供各自的项目主页、安装指南、工作流与 `awesome-dsh-plugin` 入口。
+- **方法与技能**顶部用横向精选卡展示 `topmind-handoff` 仓库封面图与三步交接流程，下方三列并排展示写作技能、Topmind Presentation 与 `topmind-research`（支持展开细节），底部补充 `topstream` 入口。
+- **Grok Bots** 介绍 X Pulse 的 7 日个人动态回放与 24 小时公共话题热度，两个入口直达各自的 x.ai 页面。
 - **演示详情**保留样张、风格矩阵、PPT 美化对照、快捷键与可复制的安装命令。`/tms-skills/`、`showcase.html` 和 `style-gallery.html` 继续跳转到 `/presentation/`。
 
-首屏使用暖白底、墨黑文字、青柠色操作入口和线框主视觉。代表作使用公开作品和演示截图，页面在手机上改为单列。站点以 HTML、CSS 和原生 JavaScript 交付。默认中文，主题跟随系统，手动偏好保存在当前浏览器。
+首屏使用深色面板、青柠色操作入口和线框主视觉。项目区使用公开作品、演示截图及仓库封面，手机上改为单列。站点以 HTML、CSS 和原生 JavaScript 交付。默认中文，主题跟随系统，手动偏好保存在当前浏览器。
 
 ## 本地预览和检查
 
@@ -21,10 +22,10 @@ python3 scripts/check_site.py
 python3 scripts/check_no_versions.py
 ```
 
-访问 [本机预览](http://localhost:8000/)。CI 检查双语覆盖、站内资源、锚点、旧入口与外链的新标签页行为。产品版本与安装兼容性以各仓库的 Releases 或安装文档为准。
+访问 [本机预览](http://localhost:8000/)。CI 检查双语覆盖、站内资源、旧锚点与跳转、外链行为，以及 DSH 封面和目标链接。产品版本与安装兼容性以各仓库的 Releases 或安装文档为准。
 
 ## 内容维护
 
 - `index.html` 和 `presentation/index.html` 保存中文正文、链接及社交分享元数据。编辑带 `data-i18n` 的文案时，同步 `i18n/zh.json` 与 `i18n/en.json`。
 - `assets/css/home.css` 保存主题、布局和公共组件。修改页面内容后，更新 `sitemap.xml` 对应日期。
-- `assets/img/work/` 保存首页素材。线框主视觉由 ImageGen 生成，`optimus-ember-signal.webp` 来自 [GPT-6.2 Sol 擎天柱《余烬信号》剧照](https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/optimus-prime-2007/models/gpt-6-2-sol)，`super-kanban.webp` 来自 [Super Kanban 演示截图](https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/SCREENSHOTS.md)。
+- `assets/img/work/` 保存首页素材。线框主视觉由 ImageGen 生成，`optimus-ember-signal.webp` 来自 [GPT-6.2 Sol 擎天柱《余烬信号》剧照](https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/optimus-prime-2007/models/gpt-6-2-sol)，`super-kanban-cover.webp`、`super-mind-cover.webp` 与 `handoff-cover.webp` 分别来自 [Super Kanban 封面](https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/cover.png)、[Super Mind 封面](https://github.com/topmindspace/dsh-super-mind/blob/main/docs/cover.png) 与 [topmind-handoff 封面](https://github.com/topmindspace/topmind-handoff/blob/main/assets/cover.jpg)。
