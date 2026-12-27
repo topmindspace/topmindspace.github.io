@@ -16,6 +16,7 @@ PAGES = (
 LEGACY_IDS = {
     "index.html": {
         "projects", "topmind", "knowledge", "obsidian", "skills", "recreations", "dsh",
+        "dsh-plugins", "super-mind", "topstream",
         "index", "create", "writing", "handoff", "presentation", "research", "bots", "about",
     },
     "presentation/index.html": {"modes", "styles", "dense", "simple", "beautify", "install"},
@@ -30,12 +31,15 @@ class Page(HTMLParser):
         self.keys = set()
         self.references = set()
         self.images = {}
+        self.metadata = {}
         self.open_link = None
         self.redirect = None
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == "meta" and "content" in attrs:
+            self.metadata[attrs.get("property") or attrs.get("name")] = attrs["content"]
         if element_id := attrs.get("id"):
             if element_id in self.ids:
                 raise ValueError(f"Duplicate ID {element_id}")
@@ -74,14 +78,24 @@ class Page(HTMLParser):
 
 
 def check_dsh_covers(home):
-    for plugin in ("super-kanban", "super-mind"):
+    for plugin, width, height in (("super-kanban", 1920, 900), ("super-mind", 1500, 600)):
         cover = f"assets/img/work/{plugin}-cover.webp"
         assert cover in home.images, f"Missing DSH repository cover: {cover}"
         image, link = home.images[cover]
         assert image.get("alt", "").strip(), f"Missing description for {cover}"
-        assert int(image["width"]) * 2 == int(image["height"]) * 5, f"DSH cover should be 5:2: {cover}"
-        project = cover if plugin == "super-mind" else f"https://topmindspace.github.io/dsh-{plugin}/"
+        assert (int(image["width"]), int(image["height"])) == (width, height), f"Check cover dimensions: {cover}"
+        project = cover if plugin == "super-mind" else "https://topmindspace.github.io/dsh-super-kanban/#demo"
         assert link == project, f"DSH cover should link to {project}"
+
+
+def check_sharing(page):
+    meta = page.metadata
+    assert meta["og:title"] == meta["twitter:title"]
+    assert meta["description"] == meta["og:description"] == meta["twitter:description"]
+    assert meta["og:image"] == meta["twitter:image"]
+    image = urlsplit(meta["og:image"])
+    assert image.netloc == "topmindspace.github.io"
+    assert (ROOT / image.path.lstrip("/")).is_file(), f"Missing share image: {image.path}"
 
 
 def check_site():
@@ -93,6 +107,8 @@ def check_site():
         assert all(isinstance(value, str) and value.strip() for value in locale.values()), f"{lang}: empty translation"
 
     for name, page in pages.items():
+        if name in LEGACY_IDS:
+            check_sharing(page)
         assert page.references <= page.ids, f"{name}: invalid element references {page.references - page.ids}"
         assert LEGACY_IDS.get(name, set()) <= page.ids, f"{name}: legacy anchor removed"
         if name.startswith("tms-skills/"):

@@ -99,6 +99,21 @@
         updateCurrent();
     }
 
+    function initSpecimen() {
+        const group = document.querySelector('.specimen__views');
+        if (!group) return;
+        const buttons = group.querySelectorAll('button');
+        for (const button of buttons) {
+            button.addEventListener('click', () => {
+                for (const view of buttons) {
+                    view.setAttribute('aria-pressed', String(view === button));
+                    document.getElementById(view.getAttribute('aria-controls')).hidden = view !== button;
+                }
+            });
+        }
+        group.hidden = false;
+    }
+
     function fallbackCopy(text) {
         const field = document.createElement('textarea');
         const focused = document.activeElement;
@@ -146,6 +161,7 @@
     }
 
     initNav();
+    initSpecimen();
     initLanguage();
     initCopy();
 })();
