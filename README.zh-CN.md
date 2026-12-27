@@ -2,13 +2,25 @@
 
 [逛实验室](https://topmindspace.github.io/) · [个人主页](https://github.com/topmindspace) · [English](README.md)
 
-[![鸡骑猫的 AI 实验室与 OC-8 机械章鱼](assets/img/work/lab-card.jpg)](https://topmindspace.github.io/)
+## [Super Kanban](https://github.com/topmindspace/dsh-super-kanban) · 个人 AI 项目看板
 
-想看不同的 AI 怎么做出同一台机器？先[拆一只机械章鱼](https://topmindspace.github.io/awesome-ai-recreations/cases/oc8/models/gpt-6-1-sol/index.html)，再看[各个模型的实现](https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/oc8)。
+[![Super Kanban · DeepSeek Harness 插件和 MiniMax Code 轻应用双端演示](https://raw.githubusercontent.com/topmindspace/dsh-super-kanban/main/docs/cover.png)](https://topmindspace.github.io/dsh-super-kanban/#demo)
+
+**[看 50 秒双端演示](https://topmindspace.github.io/dsh-super-kanban/#demo)** · [装 DSH 插件](https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/INSTALL.md#deepseek-harnessdsh) · [装 MiniMax Code 轻应用](https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/INSTALL.md#minimax-code-轻应用) · [源码](https://github.com/topmindspace/dsh-super-kanban)
+
+用 Claude Code 改首页，再交给 Codex 复测。按项目目录把两段会话里的进展记回原卡，复制交接稿继续做，最后按清单核对交付物。手动建卡、拆清单和验收都不需要模型。
+
+**能找回哪些会话？** 两端都能按项目目录查找 **Codex、Claude Code、OpenCode、WorkBuddy 和 Antigravity** 的本机会话。DSH 可以选查 MiniMax Code，轻应用也可以查 DSH。
+
+**pi 和 Grok Build** 需要主动勾选。Grok Build 2.x 只能列出会话信息，正文需粘贴。旧版 Cursor CLI 支持手动导入兼容日志。部分来源仍在实验中。[逐个查看读取条件](https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/LOCAL-TOOLS.md)
+
+两端独立安装，数据默认分开。DSH 新看板默认用本机规则扫描工作区会话。MiniMax Code 跟踪默认关闭，读取授权覆盖全部对话。[跟进会话、项目复盘与配对同步](https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/WORKFLOWS.md)
+
+## 更多开源项目
 
 | 想做什么 | 可以从这里开始 |
 | --- | --- |
-| 整理散在多条 AI 会话里的任务 | [Super Kanban 双端演示](https://topmindspace.github.io/dsh-super-kanban/#demo) · [安装到 DSH 或 MiniMax Code](https://github.com/topmindspace/dsh-super-kanban#安装与升级) |
+| 对比 AI 做出的 3D 作品 | [拆一只机械章鱼](https://topmindspace.github.io/awesome-ai-recreations/cases/oc8/models/gpt-6-1-sol/index.html) · [比较各模型](https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/oc8) |
 | 在本机记笔记和写文章 | [Topmind Desktop](https://github.com/topmindspace/topmind/releases) · [Obsidian 桌面插件](https://github.com/topmindspace/topmind-obsidian) |
 | 换个 AI 工具接着做 | [Topmind Handoff](https://github.com/topmindspace/topmind-handoff) · [笔记技能](https://github.com/topmindspace/topmind-skills) |
 | 从资料做到成稿 | [研究](https://github.com/topmindspace/topmind-research) · [写作](https://github.com/topmindspace/topmind-writing-skills) · [幻灯片样张与安装](https://topmindspace.github.io/presentation/) |
@@ -35,9 +47,11 @@ python3 -B scripts/check_browser.py
 ## 维护
 
 - 修改 [首页](index.html) 或 [演示页](presentation/index.html) 时同步更新 [中文](i18n/zh.json)、[英文](i18n/en.json) 和 [站点地图](sitemap.xml)。共享样式在 [home.css](assets/css/home.css)。保留旧锚点和 `/tms-skills/` 跳转。
-- 浏览器检查覆盖首屏视角、移动菜单、语言、主题、封面和演示页操作。用 `PREVIEW_DIR` 指定截图目录。CI 截图保留七天，插件链接按匿名访客验证。
+- 浏览器检查覆盖双端看板切换、会话来源说明、机械章鱼视角、移动菜单、语言、主题和演示页操作。用 `PREVIEW_DIR` 指定截图目录。CI 截图保留七天，插件链接按匿名访客验证。
 - GitHub Pages 从 `main` 根目录发布。合并前检查 PR 和 CI，部署后匿名打开线上页面。安装和版本信息以各产品仓库为准。
 
 ## 素材来源
 
-[机械章鱼](https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/oc8/models/gpt-6-1-sol/stills) · [《余烬信号》](https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/optimus-prime-2007/models/gpt-6-2-sol) · [Super Kanban](https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/cover.png) · [Super Mind 公开封面](assets/img/work/super-mind-cover.webp) · [Topmind Handoff](https://github.com/topmindspace/topmind-handoff/blob/main/assets/cover.jpg)
+Super Kanban 的[客户端图标](https://github.com/topmindspace/dsh-super-kanban/tree/main/docs/media)和[双端截图](https://github.com/topmindspace/dsh-super-kanban/tree/main/docs/screenshots)来自项目公开演示。「河畔夜市」为虚构项目。更新会话范围时对照正式发布标签下的 `docs/LOCAL-TOOLS.md`。
+
+[机械章鱼](https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/oc8/models/gpt-6-1-sol/stills) · [《余烬信号》](https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/optimus-prime-2007/models/gpt-6-2-sol) · [Super Kanban](https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/cover.png) · [Topmind Handoff](https://github.com/topmindspace/topmind-handoff/blob/main/assets/cover.jpg)

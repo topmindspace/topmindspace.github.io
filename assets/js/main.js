@@ -99,9 +99,7 @@
         updateCurrent();
     }
 
-    function initSpecimen() {
-        const group = document.querySelector('.specimen__views');
-        if (!group) return;
+    function initViews(group) {
         const buttons = group.querySelectorAll('button');
         for (const button of buttons) {
             button.addEventListener('click', () => {
@@ -161,7 +159,7 @@
     }
 
     initNav();
-    initSpecimen();
+    document.querySelectorAll('[data-views]').forEach(initViews);
     initLanguage();
     initCopy();
 })();

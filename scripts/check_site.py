@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check static navigation, translation coverage, legacy URLs, and DSH covers."""
+"""Check navigation, translation coverage, legacy URLs and the Super Kanban feature."""
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -77,15 +77,20 @@ class Page(HTMLParser):
             self.open_link = None
 
 
-def check_dsh_covers(home):
-    for plugin, width, height in (("super-kanban", 1920, 900), ("super-mind", 1500, 600)):
-        cover = f"assets/img/work/{plugin}-cover.webp"
-        assert cover in home.images, f"Missing DSH repository cover: {cover}"
-        image, link = home.images[cover]
-        assert image.get("alt", "").strip(), f"Missing description for {cover}"
-        assert (int(image["width"]), int(image["height"])) == (width, height), f"Check cover dimensions: {cover}"
-        project = cover if plugin == "super-mind" else "https://topmindspace.github.io/dsh-super-kanban/#demo"
-        assert link == project, f"DSH cover should link to {project}"
+def check_kanban(home):
+    docs = "https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/"
+    required = {
+        "https://topmindspace.github.io/dsh-super-kanban/#demo",
+        docs + "INSTALL.md#deepseek-harnessdsh",
+        docs + "INSTALL.md#minimax-code-轻应用",
+        docs + "LOCAL-TOOLS.md",
+    }
+    assert required <= home.links, f"Missing Kanban destinations: {required - home.links}"
+    for host in ("dsh", "minimax"):
+        path = f"assets/img/work/kanban-{host}.webp"
+        image, link = home.images[path]
+        assert image.get("alt", "").strip() and link == path, f"Check preview for {host}"
+    assert not any("super-mind" in link for link in home.links), "Retired public link"
 
 
 def check_sharing(page):
@@ -134,8 +139,8 @@ def check_site():
     for page in pages.values():
         for url in page.links:
             assert "dsh-super-mind" not in urlsplit(url).path, f"Retired public destination: {url}"
-    check_dsh_covers(pages["index.html"])
-    print(f"Site checks passed for {len(pages)} pages, {len(used_keys)} translation keys and both DSH covers")
+    check_kanban(pages["index.html"])
+    print(f"Site checks passed for {len(pages)} pages, {len(used_keys)} translation keys and both Kanban hosts")
 
 
 if __name__ == "__main__":

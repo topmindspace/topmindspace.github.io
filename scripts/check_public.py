@@ -1,4 +1,4 @@
-"""Check the anonymous visitor path for the public DSH project links only."""
+"""Check the anonymous visitor path for the Super Kanban project links only."""
 from html.parser import HTMLParser
 from pathlib import Path
 import subprocess
@@ -36,7 +36,7 @@ def main():
     section = ProjectLinks()
     section.feed((ROOT/'index.html').read_text(encoding='utf-8'))
     if not section.links:
-        raise SystemExit('No public DSH links found')
+        raise SystemExit('No public Kanban links found')
     failed = []
     for url in sorted(section.links):
         # Disable user curl config, do not authenticate or follow arbitrary redirects.

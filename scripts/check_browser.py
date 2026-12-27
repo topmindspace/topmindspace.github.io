@@ -44,29 +44,29 @@ def exercise(browser, url, target, width):
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.goto(url, wait_until="load")
     check_copy(page, "zh")
-    for view in ("oc-shell", "oc-arm", "oc-body"):
-        control = page.locator(f'button[aria-controls="{view}"]')
+    expect(page.locator("h1")).to_have_text("Super Kanban")
+    expect(page.locator("#kanban-demo")).to_be_in_viewport()
+    page.screenshot(path=str(target / f"home-{width}.png"))
+    for host in ("minimax", "dsh"):
+        control = page.locator(f'button[aria-controls="{host}-board"]')
         control.press("Enter")
         expect(control).to_have_attribute("aria-pressed", "true")
-        expect(page.locator(".specimen img:visible")).to_have_count(1)
-        image = page.locator("#" + view)
-        expect(image).to_be_visible()
-        image.evaluate("img => img.decode()")
-    page.screenshot(path=str(target / f"home-{width}.png"))
-    page.locator(".home-hero .btn").click()
-    page.wait_for_url("**/#projects")
-    for image in page.locator(".section--dsh img").all():
-        assert image.evaluate("""async img => {
+        expect(page.locator(".board__shot:visible")).to_have_count(1)
+        shot = page.locator(f"#{host}-board")
+        expect(shot).to_be_visible()
+        assert shot.locator("img").evaluate("""async img => {
             await img.decode();
             return img.naturalWidth === Number(img.getAttribute('width')) &&
                 img.naturalHeight === Number(img.getAttribute('height'));
         }""")
-    card = page.locator("#super-mind")
-    button = card.locator(".actions a")
-    expect(button).to_have_text("查看高清封面 →")
-    expect(card.locator("a")).to_have_count(2)
-    for link in card.locator("a").all():
-        expect(link).to_have_attribute("href", "assets/img/work/super-mind-cover.webp")
+        shot.screenshot(path=str(target / f"{host}-{width}.png"))
+    page.locator('.home-hero a[href="#install-kanban"]').click()
+    expect(page.locator("#install-kanban h2")).to_be_in_viewport()
+    page.locator(".source-jump").click()
+    expect(page.locator("#sessions h2")).to_be_in_viewport()
+    page.locator(".source-limits summary").click()
+    for name in ("Codex", "Claude Code", "OpenCode", "WorkBuddy", "Antigravity", "pi", "Grok Build", "Cursor"):
+        expect(page.locator("#sessions")).to_contain_text(name)
     if width < 500:
         page.locator("#navBurger").click()
         page.keyboard.press("Escape")
@@ -78,14 +78,21 @@ def exercise(browser, url, target, width):
     for locale in ("zh", "en"):
         if locale == "en":
             page.locator("#langToggle").click()
-            expect(button).to_have_text("View full-size cover →")
+            expect(page.locator("html")).to_have_attribute("lang", "en")
             page.locator("#themeToggle").click()
             expect(page.locator("html")).to_have_attribute("data-theme", "dark")
             check_copy(page, "en")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        card.locator("img").evaluate("img => img.decode()")
-        # Capture the whole card even if it is below the fold.
-        card.screenshot(path=str(target/f"cover-{width}-{locale}.png"),animations="disabled")
+        page.locator("#sessions").screenshot(path=str(target / f"sources-{width}-{locale}.png"))
+    for view in ("oc-shell", "oc-arm", "oc-body"):
+        control = page.locator(f'button[aria-controls="{view}"]')
+        control.press("Enter")
+        expect(control).to_have_attribute("aria-pressed", "true")
+        expect(page.locator(".specimen img:visible")).to_have_count(1)
+        image = page.locator("#" + view)
+        expect(image).to_be_visible()
+        image.evaluate("img => img.decode()")
+    expect(page.locator("#dsh-board")).to_be_visible()
     page.locator("#presentation summary").click()
     page.locator('#presentation a[href="presentation/#beautify"]').click()
     expect(page.locator("html")).to_have_attribute("lang", "en")
@@ -106,10 +113,10 @@ def exercise(browser, url, target, width):
     check_copy(page, "zh")
     page.locator(".topbar .wordmark").click()
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
-    expect(button).to_have_text("查看高清封面 →")
-    button.click()
-    page.wait_for_url("**/super-mind-cover.webp")
-    assert page.locator("img").evaluate("node => node.naturalWidth") == 1500
+    page.locator('button[aria-controls="minimax-board"]').click()
+    page.locator("#minimax-board").click()
+    page.wait_for_url("**/kanban-minimax.webp")
+    assert page.locator("img").evaluate("node => node.naturalWidth") == 1744
     assert not errors, errors
     page.close()
 
