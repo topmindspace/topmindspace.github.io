@@ -20,3 +20,17 @@ jobs:
         run: python3 scripts/check_no_versions.py
       - name: 双语覆盖、站内链接与旧入口
         run: python3 scripts/check_site.py
+      - name: Install browser test driver
+        run: python3 -m pip install -r scripts/requirements.txt
+      - name: Mobile and desktop interactions
+        env:
+          PREVIEW_DIR: ${{ runner.temp }}/previews
+        run: python3 -B scripts/check_browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-previews
+          path: ${{ runner.temp }}/previews
+          retention-days: 7
+          if-no-files-found: error
+      - name: Check public DSH links anonymously
+        run: python3 -B scripts/check_public.py

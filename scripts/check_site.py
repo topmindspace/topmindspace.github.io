@@ -80,7 +80,7 @@ def check_dsh_covers(home):
         image, link = home.images[cover]
         assert image.get("alt", "").strip(), f"Missing description for {cover}"
         assert int(image["width"]) * 2 == int(image["height"]) * 5, f"DSH cover should be 5:2: {cover}"
-        project = f"https://topmindspace.github.io/dsh-{plugin}/"
+        project = cover if plugin == "super-mind" else f"https://topmindspace.github.io/dsh-{plugin}/"
         assert link == project, f"DSH cover should link to {project}"
 
 
@@ -115,6 +115,9 @@ def check_site():
                 target_page = pages[target.resolve().relative_to(ROOT).as_posix()]
                 assert unquote(url.fragment) in target_page.ids, f"{name}: missing fragment {link}"
 
+    for page in pages.values():
+        for url in page.links:
+            assert "dsh-super-mind" not in urlsplit(url).path, f"Retired public destination: {url}"
     check_dsh_covers(pages["index.html"])
     print(f"Site checks passed for {len(pages)} pages, {len(used_keys)} translation keys and both DSH covers")
 
