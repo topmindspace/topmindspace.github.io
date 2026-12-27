@@ -7,15 +7,15 @@
     <title data-i18n="site_title">Super Kanban 与鸡骑猫的 AI 实验室 · TopMindSpace</title>
     <meta name="description" data-i18n-meta="content:site_description" content="在 DeepSeek Harness 或 MiniMax Code 里用 Super Kanban 管理项目，按目录找回 Codex、Claude Code 等工具的会话，跟进任务并验收交付。还有本地笔记、Agent 技能与互动 3D 作品。">
     <meta name="author" content="鸡骑猫 · TopMindSpace">
-    <meta name="theme-color" content="#faf9f6">
+    <meta name="theme-color" content="#f7f7ef">
     <link rel="canonical" href="https://topmindspace.github.io/">
-    <link rel="icon" type="image/svg+xml" href="assets/img/work/mark.svg">
+    <link rel="icon" type="image/png" href="assets/img/work/mark.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="TopMindSpace">
     <meta property="og:title" data-i18n-meta="content:site_title" content="Super Kanban 与鸡骑猫的 AI 实验室 · TopMindSpace">
     <meta property="og:description" data-i18n-meta="content:site_description" content="在 DeepSeek Harness 或 MiniMax Code 里用 Super Kanban 管理项目，按目录找回 Codex、Claude Code 等工具的会话，跟进任务并验收交付。还有本地笔记、Agent 技能与互动 3D 作品。">
     <meta property="og:url" content="https://topmindspace.github.io/">
-    <meta property="og:image" content="https://topmindspace.github.io/assets/img/work/kanban-card.jpg">
+    <meta property="og:image" content="https://topmindspace.github.io/assets/img/work/kanban-atlas.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" data-i18n-meta="content:og_alt" content="Super Kanban 个人 AI 项目看板，支持 DeepSeek Harness 和 MiniMax Code">
@@ -26,7 +26,7 @@
     <meta name="twitter:title" data-i18n-meta="content:site_title" content="Super Kanban 与鸡骑猫的 AI 实验室 · TopMindSpace">
     <meta name="twitter:description" data-i18n-meta="content:site_description" content="在 DeepSeek Harness 或 MiniMax Code 里用 Super Kanban 管理项目，按目录找回 Codex、Claude Code 等工具的会话，跟进任务并验收交付。还有本地笔记、Agent 技能与互动 3D 作品。">
     <meta name="twitter:image:alt" data-i18n-meta="content:og_alt" content="Super Kanban 个人 AI 项目看板，支持 DeepSeek Harness 和 MiniMax Code">
-    <meta name="twitter:image" content="https://topmindspace.github.io/assets/img/work/kanban-card.jpg">
+    <meta name="twitter:image" content="https://topmindspace.github.io/assets/img/work/kanban-atlas.jpg">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -47,7 +47,7 @@
     <a href="#main" class="skip-link" data-i18n="skip_link">跳到主要内容</a>
     <header class="topbar" id="nav">
         <div class="wrap topbar__inner">
-            <a href="./" class="wordmark"><span class="mark" aria-hidden="true">✳</span>topmindspace</a>
+            <a href="./" class="wordmark"><span class="mark" aria-hidden="true"></span>topmindspace</a>
             <nav class="topbar__links" id="navLinks" data-i18n-attr="aria-label:nav_aria_label" aria-label="主导航">
                 <a class="nav__link" href="#dsh-plugins" data-i18n="nav_dsh">Super Kanban</a>
                 <a class="nav__link" href="#projects" data-i18n="nav_projects">更多项目</a>
@@ -57,8 +57,13 @@
             <div class="topbar__actions">
                 <a class="topbar__github" href="https://github.com/topmindspace" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                 <button class="icon-btn" id="langToggle" type="button" hidden aria-label="切换到英文"><span id="langCurrent">EN</span></button>
-                <button class="icon-btn" id="themeToggle" type="button" hidden data-i18n-attr="aria-label:theme_aria" aria-label="深色模式" aria-pressed="false"><span aria-hidden="true" class="when-light">☾</span><span aria-hidden="true" class="when-dark">☀</span></button>
-                <button class="icon-btn topbar__burger" id="navBurger" type="button" hidden data-open-label="打开菜单" data-close-label="关闭菜单" data-i18n-attr="data-open-label:menu_open;data-close-label:menu_close" aria-expanded="false" aria-controls="navLinks" aria-label="打开菜单"><span aria-hidden="true">☰</span></button>
+                <button class="icon-btn" id="themeToggle" type="button" hidden data-i18n-attr="aria-label:theme_aria" aria-label="深色模式" aria-pressed="false">
+                    <svg class="when-light" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
+                    <svg class="when-dark" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                </button>
+                <button class="icon-btn topbar__burger" id="navBurger" type="button" hidden data-open-label="打开菜单" data-close-label="关闭菜单" data-i18n-attr="data-open-label:menu_open;data-close-label:menu_close" aria-expanded="false" aria-controls="navLinks" aria-label="打开菜单">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path class="menu-open" d="M3 6h18M3 12h18M3 18h18"/><path class="menu-close" d="M5 5l14 14M5 19L19 5"/></svg>
+                </button>
             </div>
         </div>
     </header>
@@ -68,7 +73,7 @@
             <div class="wrap home-hero" id="dsh">
                 <div class="home-hero__copy">
                     <p class="hero-kicker"><span data-i18n="hero_name">鸡骑猫的 AI 实验室</span> / <span data-i18n="hero_category">个人 AI 项目看板</span></p>
-                    <h1 id="hero-title" lang="en">Super <em>Kanban</em></h1>
+                    <h1 id="hero-title" lang="en">Super <span>Kanban</span></h1>
                     <p class="hero-tag" data-i18n="hero_tag">换了智能体，进度还在同一张卡上。</p>
                     <p class="lede" data-i18n="hero_lede">用 Claude Code 改首页，再交给 Codex 复测。按项目目录找回两段对话，把改动和复测结果记回原卡，照着验收条件逐项确认。</p>
                     <div class="actions">
@@ -326,7 +331,7 @@
     <footer class="footer" id="about">
         <div class="wrap footer__inner">
             <div>
-                <a class="wordmark" href="./"><span class="mark" aria-hidden="true">✳</span>topmindspace</a>
+                <a class="wordmark" href="./"><span class="mark" aria-hidden="true"></span>topmindspace</a>
                 <p data-i18n="footer_tagline">鸡骑猫 · 写代码，做实验，偶尔钓鱼。</p>
             </div>
             <nav class="footer__links" data-i18n-attr="aria-label:footer_links" aria-label="外部链接">

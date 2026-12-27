@@ -11,7 +11,7 @@
 
     function apply(theme) {
         root.dataset.theme = theme;
-        if (themeColor) themeColor.content = theme === 'dark' ? '#171715' : '#faf9f6';
+        if (themeColor) themeColor.content = theme === 'dark' ? '#161a14' : '#f7f7ef';
         toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
     }
 
