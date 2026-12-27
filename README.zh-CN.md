@@ -34,21 +34,24 @@
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-打开[本机预览](http://127.0.0.1:8000/)。在另一个终端运行以下命令。浏览器检查可使用已安装的 Chrome，或通过 `CHROME_BIN` 指定 Chromium 路径。
+打开[本机预览](http://127.0.0.1:8000/)。以下命令依次运行分级回归、静态检查、浏览器测试和匿名外链验证。浏览器测试自启本地服务，使用已安装的 Chrome 或 `CHROME_BIN` 指定的 Chromium。
 
 ```sh
-python3 scripts/check_site.py
+python3 -B scripts/test_check_tier.py
 python3 scripts/check_no_versions.py
-python3 scripts/check_public.py
+python3 scripts/check_site.py
 python3 -m pip install -r scripts/requirements.txt
 python3 -B scripts/check_browser.py
+python3 -B scripts/check_public.py
 ```
 
 ## 维护
 
 - 修改 [首页](index.html) 或 [演示页](presentation/index.html) 时同步更新 [中文](i18n/zh.json)、[英文](i18n/en.json) 和 [站点地图](sitemap.xml)。共享样式在 [home.css](assets/css/home.css)。保留旧锚点和 `/tms-skills/` 跳转。
-- 浏览器检查覆盖双端看板切换、会话来源说明、作品集横幅和互动入口、移动菜单、语言、主题和演示页操作。用 `PREVIEW_DIR` 指定截图目录。CI 截图保留七天，插件链接按匿名访客验证。
-- GitHub Pages 从 `main` 根目录发布。合并前检查 PR 和 CI，部署后匿名打开线上页面。安装和版本信息以各产品仓库为准。
+- `Site checks / check` 每次都测分级规则，草稿按整批改动取最严一档。只改根目录 `README.md`、`README.zh-CN.md`、`AGENTS.md` 的普通内容时跑 `git diff --check`（`docs`）。改 `robots.txt`、`sitemap.xml` 跑双语、链接和无版本检查（`static`）。演示页、旧入口、翻译、样式和图片另跑浏览器（`browser`）。
+- 首页、JavaScript、工作流、脚本、工具、增删重命名、未知改动或基线不明跑全套（`full`），含匿名验证首页 DSH 外链。转为送审（`ready_for_review`）、非草稿 PR 和 `main` 推送都跑全套。只有同一 PR 的过时草稿运行会被取消。
+- 浏览器覆盖手机和桌面的看板、会话来源、作品集、菜单、语言、主题和演示页操作。用 `PREVIEW_DIR` 保存截图，CI 的 `site-previews` 保留七天。
+- GitHub Pages 自动发布 `main` 根目录。合并前须获上线授权、通过审核，并人工核对送审后最新一次 `full` 已通过，摘要中的两个父提交与当前 `main`、PR head 一致。任一变动都要重跑。部署后匿名核验首页、变更页和外链。安装和版本信息以各产品仓库为准。
 
 ## 素材来源
 
