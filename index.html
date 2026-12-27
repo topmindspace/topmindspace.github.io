@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title data-i18n="site_title">Super Kanban 与鸡骑猫的 AI 实验室 · TopMindSpace</title>
-    <meta name="description" data-i18n-meta="content:site_description" content="在 DeepSeek Harness 或 MiniMax Code 里用 Super Kanban 管理项目，按目录找回 Codex、Claude Code 等工具的会话，跟进任务并验收交付。还有本地笔记、Agent 技能与互动 3D 作品。">
+    <meta name="description" data-i18n-meta="content:site_description" content="在 DeepSeek Harness 或 MiniMax Code 里用 Super Kanban 管理项目，按目录找回 Codex、Claude Code 等工具的会话，跟进任务并检查交付物。还有本地笔记、Agent 技能与互动 3D 作品。">
     <meta name="author" content="鸡骑猫 · TopMindSpace">
     <meta name="theme-color" content="#f7f7ef">
     <link rel="canonical" href="https://topmindspace.github.io/">
@@ -13,7 +13,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="TopMindSpace">
     <meta property="og:title" data-i18n-meta="content:site_title" content="Super Kanban 与鸡骑猫的 AI 实验室 · TopMindSpace">
-    <meta property="og:description" data-i18n-meta="content:site_description" content="在 DeepSeek Harness 或 MiniMax Code 里用 Super Kanban 管理项目，按目录找回 Codex、Claude Code 等工具的会话，跟进任务并验收交付。还有本地笔记、Agent 技能与互动 3D 作品。">
+    <meta property="og:description" data-i18n-meta="content:site_description" content="在 DeepSeek Harness 或 MiniMax Code 里用 Super Kanban 管理项目，按目录找回 Codex、Claude Code 等工具的会话，跟进任务并检查交付物。还有本地笔记、Agent 技能与互动 3D 作品。">
     <meta property="og:url" content="https://topmindspace.github.io/">
     <meta property="og:image" content="https://topmindspace.github.io/assets/img/work/kanban-atlas.jpg">
     <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@mspd4100">
     <meta name="twitter:title" data-i18n-meta="content:site_title" content="Super Kanban 与鸡骑猫的 AI 实验室 · TopMindSpace">
-    <meta name="twitter:description" data-i18n-meta="content:site_description" content="在 DeepSeek Harness 或 MiniMax Code 里用 Super Kanban 管理项目，按目录找回 Codex、Claude Code 等工具的会话，跟进任务并验收交付。还有本地笔记、Agent 技能与互动 3D 作品。">
+    <meta name="twitter:description" data-i18n-meta="content:site_description" content="在 DeepSeek Harness 或 MiniMax Code 里用 Super Kanban 管理项目，按目录找回 Codex、Claude Code 等工具的会话，跟进任务并检查交付物。还有本地笔记、Agent 技能与互动 3D 作品。">
     <meta name="twitter:image:alt" data-i18n-meta="content:og_alt" content="Super Kanban 个人 AI 项目看板，支持 DeepSeek Harness 和 MiniMax Code">
     <meta name="twitter:image" content="https://topmindspace.github.io/assets/img/work/kanban-atlas.jpg">
     <script type="application/ld+json">
@@ -57,10 +57,17 @@
             <div class="topbar__actions">
                 <a class="topbar__github" href="https://github.com/topmindspace" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                 <button class="icon-btn" id="langToggle" type="button" hidden aria-label="切换到英文"><span id="langCurrent">EN</span></button>
-                <button class="icon-btn" id="themeToggle" type="button" hidden data-i18n-attr="aria-label:theme_aria" aria-label="深色模式" aria-pressed="false">
-                    <svg class="when-light" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
-                    <svg class="when-dark" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-                </button>
+                <div class="theme-picker" hidden>
+                    <button class="icon-btn" id="themeToggle" type="button" aria-expanded="false" aria-controls="themeOptions" data-i18n-attr="aria-label:theme_aria;title:theme_aria" aria-label="外观" title="外观">
+                        <svg class="when-dark" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
+                        <svg class="when-light" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                    </button>
+                    <div id="themeOptions" role="group" data-i18n-attr="aria-label:theme_aria" aria-label="外观" hidden>
+                        <button type="button" data-mode="auto"><span data-i18n="theme_auto">按当地时间</span><small data-i18n="theme_hours">日间 06:00–18:00</small></button>
+                        <button type="button" data-mode="light"><span data-i18n="theme_light">日间</span></button>
+                        <button type="button" data-mode="dark"><span data-i18n="theme_dark">夜间</span></button>
+                    </div>
+                </div>
                 <button class="icon-btn topbar__burger" id="navBurger" type="button" hidden data-open-label="打开菜单" data-close-label="关闭菜单" data-i18n-attr="data-open-label:menu_open;data-close-label:menu_close" aria-expanded="false" aria-controls="navLinks" aria-label="打开菜单">
                     <svg aria-hidden="true" viewBox="0 0 24 24"><path class="menu-open" d="M3 6h18M3 12h18M3 18h18"/><path class="menu-close" d="M5 5l14 14M5 19L19 5"/></svg>
                 </button>
@@ -72,16 +79,18 @@
         <section class="kanban" id="dsh-plugins" tabindex="-1" aria-labelledby="hero-title">
             <div class="wrap home-hero" id="dsh">
                 <div class="home-hero__copy">
-                    <p class="hero-kicker"><span data-i18n="hero_name">鸡骑猫的 AI 实验室</span> / <span data-i18n="hero_category">个人 AI 项目看板</span></p>
+                    <p class="hero-kicker" data-i18n="hero_category">个人 AI 项目看板</p>
                     <h1 id="hero-title" lang="en">Super <span>Kanban</span></h1>
-                    <p class="hero-tag" data-i18n="hero_tag">换了智能体，进度还在同一张卡上。</p>
-                    <p class="lede" data-i18n="hero_lede">用 Claude Code 改首页，再交给 Codex 复测。按项目目录找回两段对话，把改动和复测结果记回原卡，照着验收条件逐项确认。</p>
+                    <p class="hero-tag" data-i18n="hero_tag">换个智能体，还是同一张卡。</p>
+                    <p class="lede" data-i18n="hero_lede">Claude Code 改首页，Codex 复测。按项目目录找回两段会话，把进度记在一起。</p>
                     <div class="actions">
-                        <a class="btn btn--primary" href="https://topmindspace.github.io/dsh-super-kanban/#demo" target="_blank" rel="noopener noreferrer" id="kanban-demo"><span data-i18n="kanban_demo">50 秒双端演示</span> <span aria-hidden="true">↗</span></a>
-                        <a class="text-link" href="#install-kanban"><span data-i18n="install_guide">安装指南</span> <span aria-hidden="true">↓</span></a>
-                        <a class="text-link text-link--muted" href="https://github.com/topmindspace/dsh-super-kanban" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                        <a class="btn btn--primary" href="https://topmindspace.github.io/dsh-super-kanban/#demo" target="_blank" rel="noopener noreferrer" id="kanban-demo">
+                            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 2.6a1 1 0 0 1 1.5-.86l9.1 5.4a1 1 0 0 1 0 1.72l-9.1 5.4A1 1 0 0 1 3 13.4Z"/></svg>
+                            <span data-i18n="kanban_demo">50 秒演示</span>
+                        </a>
+                        <a class="text-link" href="#install-kanban" data-i18n="install_guide">安装指南</a>
+                        <a class="text-link source-jump" href="#sessions" data-i18n="source_jump">会话来源</a>
                     </div>
-                    <a class="source-jump" href="#sessions"><span data-i18n="source_jump">能识别哪些智能体的会话？</span> <span aria-hidden="true">↓</span></a>
                 </div>
                 <figure class="board">
                     <div class="board__views" role="group" data-views data-i18n-attr="aria-label:board_views" aria-label="切换看板客户端" hidden>
@@ -96,72 +105,71 @@
                     </a>
                     <figcaption>
                         <span data-i18n="board_sample">示例项目 · 河畔夜市</span>
-                        <span data-i18n="board_zoom">点击截图放大</span>
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg>
                     </figcaption>
                 </figure>
             </div>
             <div class="wrap kanban-steps">
                 <div>
-                    <h2 data-i18n="plan_title">把目标拆成清单</h2>
-                    <p data-i18n="plan_copy">手写步骤，或请 AI 拆分项目。每天打开「今日」，先看哪些任务在等你处理。</p>
+                    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9h.1M12 9h4M8 15h.1M12 15h4"/></svg><span data-i18n="plan_title">拆分任务</span></h2>
+                    <p data-i18n="plan_copy">手写清单或让 AI 拆分，在「今日」查看待办。</p>
                 </div>
                 <div>
-                    <h2 data-i18n="transfer_title">换个工具接着做</h2>
-                    <p data-i18n="transfer_copy">从任务卡复制交接稿，带上目标、进展和待办。换个工具继续，核对新回复后再追加到原卡。</p>
+                    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m4 14H3l4 4M20 7l-4 4M3 17l4-4"/></svg><span data-i18n="transfer_title">交接进度</span></h2>
+                    <p data-i18n="transfer_copy">复制目标、进度和待办，交给下一个工具。</p>
                 </div>
                 <div>
-                    <h2 data-i18n="accept_title">按交付物验收</h2>
-                    <p data-i18n="accept_copy">任务和文件可以分开验收。回复里写了「完成」，仍由你核对文件、提出修改或确认通过。</p>
+                    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.7 2.8L16.5 9"/></svg><span data-i18n="accept_title">检查交付物</span></h2>
+                    <p data-i18n="accept_copy">任务和文件分开验收，逐项确认或提出修改。</p>
                 </div>
             </div>
             <div class="wrap kanban-info">
                 <div id="install-kanban">
-                    <h2 class="headline" data-number="01" data-i18n="host_title">看板装在哪里？</h2>
+                    <h2 class="headline" data-i18n="host_title">安装看板</h2>
                     <div class="host">
                         <img src="assets/img/work/deepseek-harness.png" width="32" height="32" alt="">
                         <div>
                             <h3><a class="text-link" href="https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/INSTALL.md#deepseek-harnessdsh" target="_blank" rel="noopener noreferrer"><span data-i18n="host_dsh">DeepSeek Harness 插件</span> <span aria-hidden="true">↗</span></a></h3>
-                            <p data-i18n="host_dsh_copy">在 DSH 的「插件」里添加。新看板默认按本机规则扫描工作区会话，可自动建卡或更新。AI 分析需另行开启。</p>
+                            <p data-i18n="host_dsh_copy">在「插件」里添加。新看板默认在本机扫描工作区会话，自动建卡或更新。AI 分析可选。</p>
                         </div>
                     </div>
                     <div class="host">
                         <img src="assets/img/work/minimax-code.png" width="32" height="32" alt="">
                         <div>
                             <h3><a class="text-link" href="https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/INSTALL.md#minimax-code-轻应用" target="_blank" rel="noopener noreferrer"><span data-i18n="host_mm">MiniMax Code 轻应用</span> <span aria-hidden="true">↗</span></a></h3>
-                            <p data-i18n="host_mm_copy">在桌面端「轻应用」里从 Git 导入。会话跟踪默认关闭，读取授权覆盖全部对话。开启后，建议需手动核对保存。</p>
+                            <p data-i18n="host_mm_copy">在桌面端「轻应用」中从 Git 导入。会话跟踪默认关闭，授权涵盖全部对话。建议需手动确认保存。</p>
                         </div>
                     </div>
-                    <p class="kanban-note" data-i18n="host_note">任选一端即可。数据默认分开，同机同账户可按需配对同步。手动建卡、拆清单和验收都不需要模型。</p>
+                    <p class="kanban-note" data-i18n="host_note">两端默认独立，同机同账户可配对同步。手动建卡和验收无需模型。</p>
                 </div>
                 <div id="sessions">
-                    <h2 class="headline" data-i18n="sources_title">能识别哪些会话？</h2>
+                    <h2 class="headline" data-i18n="sources_title">支持的会话</h2>
                     <dl class="sources">
                         <div><dt data-i18n="sources_shared">两端可查</dt><dd>Codex · Claude Code · OpenCode · WorkBuddy · Antigravity</dd></div>
-                        <div><dt data-i18n="sources_cross">跨端查找</dt><dd data-i18n="sources_cross_copy">DSH 可勾选 MiniMax Code，轻应用也能按次查找 DSH 会话。</dd></div>
-                        <div><dt data-i18n="sources_opt">需主动勾选</dt><dd data-i18n="sources_opt_copy">pi · Grok Build。Grok Build 2.x 仅列出会话信息，正文需粘贴。</dd></div>
+                        <div><dt data-i18n="sources_cross">跨端查找</dt><dd data-i18n="sources_cross_copy">DSH 可选查 MiniMax Code，轻应用可按次查 DSH。</dd></div>
+                        <div><dt data-i18n="sources_opt">手动勾选</dt><dd data-i18n="sources_opt_copy">pi、Grok Build。Grok Build 2.x 只列会话信息，正文需粘贴。</dd></div>
                     </dl>
                     <details class="source-limits">
-                        <summary data-i18n="limits_title">正文提取、旧版 Cursor 与其他限制</summary>
-                        <p data-i18n="limits_body">部分来源仍在实验中。手动选取外部会话后，本机规则可提取兼容记录的问答。WorkBuddy 需匹配主会话日志，Antigravity 需桌面会话已空闲、目录唯一且记录完整。</p>
-                        <p data-i18n="limits_fallback">旧版 Cursor CLI 仅支持手动导入兼容的 JSONL 日志。找不到记录时，可以粘贴最终回复建卡。轻应用不会在后台跟踪外部工具的对话。</p>
+                        <summary data-i18n="limits_title">读取限制与旧版 Cursor 导入</summary>
+                        <p data-i18n="limits_body">部分来源仍在实验中。手选兼容记录后可在本机提取问答。WorkBuddy 需匹配主会话日志。Antigravity 需桌面会话空闲、目录唯一且记录完整。</p>
+                        <p data-i18n="limits_fallback">旧版 Cursor CLI 仅支持手动导入兼容的 JSONL。找不到记录时可粘贴最终回复。轻应用不会在后台跟踪外部会话。</p>
+                        <a class="text-link" href="https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/LOCAL-TOOLS.md" target="_blank" rel="noopener noreferrer"><span data-i18n="session_guide">各工具读取条件</span> <span aria-hidden="true">↗</span></a>
                     </details>
-                    <a class="text-link" href="https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/LOCAL-TOOLS.md" target="_blank" rel="noopener noreferrer"><span data-i18n="session_guide">查看各工具的读取范围</span> <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
             <div class="wrap kanban-links">
-                <a class="text-link" href="https://topmindspace.github.io/dsh-super-kanban/" target="_blank" rel="noopener noreferrer"><span data-i18n="project_home">Super Kanban 主页</span> <span aria-hidden="true">↗</span></a>
-                <a class="text-link" href="https://topmindspace.github.io/dsh-super-kanban/#examples" target="_blank" rel="noopener noreferrer"><span data-i18n="kanban_example">试试示例清单</span> <span aria-hidden="true">↗</span></a>
-                <a class="text-link" href="https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/SCREENSHOTS.md" target="_blank" rel="noopener noreferrer"><span data-i18n="kanban_preview">界面截图</span> <span aria-hidden="true">↗</span></a>
-                <a class="text-link" href="https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/WORKFLOWS.md" target="_blank" rel="noopener noreferrer"><span data-i18n="workflow_guide">使用指南</span> <span aria-hidden="true">↗</span></a>
-                <a class="text-link" href="https://github.com/topmindspace/dsh-super-kanban/releases" target="_blank" rel="noopener noreferrer"><span data-i18n="kanban_releases">两端发布记录</span> <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/topmindspace/dsh-super-kanban" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="text-link" href="https://topmindspace.github.io/dsh-super-kanban/" target="_blank" rel="noopener noreferrer"><span data-i18n="project_home">项目主页</span></a>
+                <a class="text-link" href="https://topmindspace.github.io/dsh-super-kanban/#examples" target="_blank" rel="noopener noreferrer"><span data-i18n="kanban_example">示例清单</span></a>
+                <a class="text-link" href="https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/SCREENSHOTS.md" target="_blank" rel="noopener noreferrer"><span data-i18n="kanban_preview">界面截图</span></a>
+                <a class="text-link" href="https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/WORKFLOWS.md" target="_blank" rel="noopener noreferrer"><span data-i18n="workflow_guide">使用指南</span></a>
+                <a class="text-link" href="https://github.com/topmindspace/dsh-super-kanban/releases" target="_blank" rel="noopener noreferrer"><span data-i18n="kanban_releases">发布记录</span></a>
             </div>
         </section>
 
         <section class="wrap section" id="projects" tabindex="-1" aria-labelledby="projects-title">
             <div class="section__head section__head--split" id="super-mind">
-                <div>
-                    <h2 class="headline" id="projects-title" data-number="02" data-i18n="projects_title">更多开源项目</h2>
-                </div>
+                <h2 class="headline" id="projects-title" data-i18n="projects_title">更多项目</h2>
                 <a class="text-link" href="https://github.com/topmindspace?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-i18n="all_repos">全部仓库</span> <span aria-hidden="true">↗</span></a>
             </div>
             <div class="work-grid work-grid--two">
@@ -170,18 +178,18 @@
                         <img src="assets/img/hero/00-desktop-stream.webp" width="1500" height="876" loading="lazy" decoding="async" data-i18n-attr="alt:desktop_alt" alt="Topmind Desktop 的动态流和 AI 对话界面">
                     </a>
                     <div class="work__body">
-                        <p class="eyebrow" data-i18n="desktop_type">本地笔记 · macOS / Windows / Linux</p>
+                        <p class="eyebrow" data-i18n="desktop_type">macOS · Windows · Linux</p>
                         <h3 id="desktop-title">Topmind Desktop</h3>
-                        <p data-i18n="desktop_desc">把零散想法记进本地 Markdown。AI 帮你找出待办、建议归档位置，你确认后再写入。打开一条笔记，就能接着改稿和排版。</p>
+                        <p data-i18n="desktop_desc">本地 Markdown 笔记。AI 提取待办、建议归档位置，确认后再写入。</p>
                         <div class="actions">
                             <a class="text-link" href="https://github.com/topmindspace/topmind/releases" target="_blank" rel="noopener noreferrer"><span data-i18n="desktop_download">下载桌面版</span> <span aria-hidden="true">↗</span></a>
-                            <a class="text-link text-link--muted" href="https://github.com/topmindspace/topmind" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="text-link text-link--muted" href="https://github.com/topmindspace/topmind" target="_blank" rel="noopener noreferrer">GitHub</a>
                         </div>
                     </div>
                     <ul class="work__links" id="knowledge">
-                        <li id="obsidian"><a href="https://community.obsidian.md/plugins/topmind-stream" target="_blank" rel="noopener noreferrer"><span data-i18n="obsidian_install">Obsidian 桌面插件</span> <span aria-hidden="true">↗</span></a></li>
-                        <li id="skills"><a href="https://github.com/topmindspace/topmind-skills" target="_blank" rel="noopener noreferrer"><span data-i18n="skills_open">笔记技能</span> <span aria-hidden="true">↗</span></a></li>
-                        <li><a href="https://github.com/topmindspace/topmind-vsce" target="_blank" rel="noopener noreferrer"><span data-i18n="vsce_open">VS Code 助手（已归档）</span> <span aria-hidden="true">↗</span></a></li>
+                        <li id="obsidian"><a href="https://community.obsidian.md/plugins/topmind-stream" target="_blank" rel="noopener noreferrer"><span data-i18n="obsidian_install">Obsidian 桌面插件</span></a></li>
+                        <li id="skills"><a href="https://github.com/topmindspace/topmind-skills" target="_blank" rel="noopener noreferrer"><span data-i18n="skills_open">笔记技能</span></a></li>
+                        <li><a href="https://github.com/topmindspace/topmind-vsce" target="_blank" rel="noopener noreferrer"><span data-i18n="vsce_open">VS Code 助手（已归档）</span></a></li>
                     </ul>
                 </article>
 
@@ -192,16 +200,16 @@
                     <div class="work__body">
                         <p class="eyebrow" data-i18n="recreations_type">交互 3D · 模型对比</p>
                         <h3 id="recreations-title">Awesome AI Recreations</h3>
-                        <p data-i18n="recreations_desc">同一份参考，不同模型会做出什么？拖动视角，看 V8 发动机的活塞怎么动，或把机械章鱼一层层拆开。每个案例都附源码和制作记录。</p>
+                        <p data-i18n="recreations_desc">同一份参考，多个模型。转动、拆解 3D 作品，对照源码看差异。</p>
                         <div class="actions">
                             <a class="text-link" href="https://topmindspace.github.io/awesome-ai-recreations/" target="_blank" rel="noopener noreferrer"><span data-i18n="recreations_demo">体验作品</span> <span aria-hidden="true">↗</span></a>
-                            <a class="text-link text-link--muted" href="https://github.com/topmindspace/awesome-ai-recreations" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="text-link text-link--muted" href="https://github.com/topmindspace/awesome-ai-recreations" target="_blank" rel="noopener noreferrer">GitHub</a>
                         </div>
                     </div>
                     <ul class="work__links">
-                        <li id="oc-title"><a id="oc-link" href="https://topmindspace.github.io/awesome-ai-recreations/cases/oc8/models/gpt-6-1-sol/index.html" target="_blank" rel="noopener noreferrer"><span data-i18n="oc_demo">拆解机械章鱼</span> <span aria-hidden="true">↗</span></a></li>
-                        <li><a href="https://topmindspace.github.io/awesome-ai-recreations/cases/v8/models/glm-5-3-flash/index.html" target="_blank" rel="noopener noreferrer"><span data-i18n="v8_demo">拆解 V8 发动机</span> <span aria-hidden="true">↗</span></a></li>
-                        <li><a href="https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/optimus-prime-2007/models/gpt-6-2-sol" target="_blank" rel="noopener noreferrer"><span data-i18n="recreations_still">《余烬信号》制作记录</span> <span aria-hidden="true">↗</span></a></li>
+                        <li id="oc-title"><a id="oc-link" href="https://topmindspace.github.io/awesome-ai-recreations/cases/oc8/models/gpt-6-1-sol/index.html" target="_blank" rel="noopener noreferrer"><span data-i18n="oc_demo">拆解机械章鱼</span></a></li>
+                        <li><a href="https://topmindspace.github.io/awesome-ai-recreations/cases/v8/models/glm-5-3-flash/index.html" target="_blank" rel="noopener noreferrer"><span data-i18n="v8_demo">拆解 V8 发动机</span></a></li>
+                        <li><a href="https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/optimus-prime-2007/models/gpt-6-2-sol" target="_blank" rel="noopener noreferrer"><span data-i18n="recreations_still">《余烬信号》制作记录</span></a></li>
                     </ul>
                 </article>
             </div>
@@ -209,8 +217,7 @@
 
         <section class="wrap section" id="index" tabindex="-1" aria-labelledby="index-title">
             <div class="section__head" id="create">
-                <h2 class="headline" id="index-title" data-number="03" data-i18n="index_title">Agent 技能</h2>
-                <p class="section__lead" data-i18n="index_lead">给 Claude Code、Codex、Cursor 等工具选一项技能，从正在做的事开始。</p>
+                <h2 class="headline" id="index-title" data-i18n="index_title">Agent 技能</h2>
             </div>
 
             <article class="work work--feature" id="handoff" aria-labelledby="handoff-title">
@@ -218,18 +225,12 @@
                     <img src="assets/img/work/handoff-cover.webp" width="1024" height="409" loading="lazy" decoding="async" data-i18n-attr="alt:handoff_alt" alt="topmind-handoff 仓库封面图：多个环境，一份能接手的记忆">
                 </div>
                 <div class="work__body">
-                    <p class="eyebrow" data-i18n="handoff_type">跨工具记忆</p>
                     <h3 id="handoff-title">Topmind Handoff</h3>
-                    <p data-i18n="handoff_desc">换了 AI 工具，不想再讲一遍项目背景？把偏好和进度保存在自己的私有 Git 仓库里，让下一个工具接着做。</p>
-                    <ol class="feature-steps">
-                        <li data-i18n="handoff_step_git">各个工具分别记录自己的更新</li>
-                        <li data-i18n="handoff_step_compile">在本机整理出通用记忆和各场景的上下文</li>
-                        <li data-i18n="handoff_step_package">工具读不了 Git 时，导出 Markdown 交接包</li>
-                    </ol>
+                    <p data-i18n="handoff_desc">把项目进度和偏好留在私有 Git 仓库，换个工具接着做。也能导出 Markdown 交接包。</p>
                     <div class="actions">
                         <a class="text-link" href="https://github.com/topmindspace/topmind-handoff#安装和更新" target="_blank" rel="noopener noreferrer"><span data-i18n="install_guide">安装指南</span> <span aria-hidden="true">↗</span></a>
-                        <a class="text-link text-link--muted" href="https://www.npmjs.com/package/@topmindspace/topmind-handoff" target="_blank" rel="noopener noreferrer">npm <span aria-hidden="true">↗</span></a>
-                        <a class="text-link text-link--muted" href="https://github.com/topmindspace/topmind-handoff" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                        <a class="text-link text-link--muted" href="https://www.npmjs.com/package/@topmindspace/topmind-handoff" target="_blank" rel="noopener noreferrer">npm</a>
+                        <a class="text-link text-link--muted" href="https://github.com/topmindspace/topmind-handoff" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
                 </div>
             </article>
@@ -237,17 +238,16 @@
             <div class="work-grid work-grid--tools">
                 <article class="work" id="writing" aria-labelledby="writing-title">
                     <div class="work__body">
-                        <p class="eyebrow" data-i18n="writing_type">内容创作</p>
                         <h3 id="writing-title">Topmind Writing Skills</h3>
-                        <p data-i18n="index_writing">写 X 短帖、长文或公众号文章。已有草稿，也可以只改措辞、排版或做一张封面。</p>
+                        <p data-i18n="index_writing">写 X 帖和公众号文章，改稿、排版、做封面。</p>
                         <div class="actions">
                             <a class="text-link" href="https://github.com/topmindspace/topmind-writing-skills#安装" target="_blank" rel="noopener noreferrer"><span data-i18n="install_guide">安装指南</span> <span aria-hidden="true">↗</span></a>
-                            <a class="text-link text-link--muted" href="https://www.npmjs.com/package/@topmindspace/topmind-writing-skills" target="_blank" rel="noopener noreferrer">npm <span aria-hidden="true">↗</span></a>
-                            <a class="text-link text-link--muted" href="https://github.com/topmindspace/topmind-writing-skills" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="text-link text-link--muted" href="https://www.npmjs.com/package/@topmindspace/topmind-writing-skills" target="_blank" rel="noopener noreferrer">npm</a>
+                            <a class="text-link text-link--muted" href="https://github.com/topmindspace/topmind-writing-skills" target="_blank" rel="noopener noreferrer">GitHub</a>
                         </div>
                     </div>
                     <details class="work__details">
-                        <summary data-i18n="writing_skills">查看八项写作技能</summary>
+                        <summary data-i18n="writing_skills">8 项写作技能</summary>
                         <ul class="detail-links">
                             <li><a href="https://github.com/topmindspace/topmind-writing-skills/tree/main/topmind-briefs" target="_blank" rel="noopener noreferrer"><span data-i18n="skill_briefs">快讯与干货短文</span><small>topmind-briefs <span aria-hidden="true">↗</span></small></a></li>
                             <li><a href="https://github.com/topmindspace/topmind-writing-skills/tree/main/topmind-viral-posts" target="_blank" rel="noopener noreferrer"><span data-i18n="skill_viral">X 段子与互动短帖</span><small>topmind-viral-posts <span aria-hidden="true">↗</span></small></a></li>
@@ -263,17 +263,16 @@
 
                 <article class="work" id="presentation" aria-labelledby="presentation-title">
                     <div class="work__body">
-                        <p class="eyebrow" data-i18n="presentation_type">演示与报告</p>
                         <h3 id="presentation-title">Topmind Presentation</h3>
-                        <p data-i18n="index_presentation">用同一份材料生成能翻页的 HTML 和可编辑的 PPTX。也能保留已有幻灯片的原文，重新排版。</p>
+                        <p data-i18n="index_presentation">生成 HTML 演示与可编辑 PPTX，也能重排旧稿。</p>
                         <div class="actions">
                             <a class="text-link" href="presentation/"><span data-i18n="presentation_examples">样张与安装</span> <span aria-hidden="true">→</span></a>
-                            <a class="text-link text-link--muted" href="https://www.npmjs.com/package/@topmindspace/topmind-presentation" target="_blank" rel="noopener noreferrer">npm <span aria-hidden="true">↗</span></a>
-                            <a class="text-link text-link--muted" href="https://github.com/topmindspace/topmind-presentation" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="text-link text-link--muted" href="https://www.npmjs.com/package/@topmindspace/topmind-presentation" target="_blank" rel="noopener noreferrer">npm</a>
+                            <a class="text-link text-link--muted" href="https://github.com/topmindspace/topmind-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
                         </div>
                     </div>
                     <details class="work__details">
-                        <summary data-i18n="presentation_details">查看演示能力</summary>
+                        <summary data-i18n="presentation_details">演示样张</summary>
                         <ul class="detail-links">
                             <li><a href="presentation/#modes"><span data-i18n="presentation_modes">汇报、研究与架构样张</span> <span aria-hidden="true">→</span></a></li>
                             <li><a href="presentation/#styles"><span data-i18n="pp_styles_eyebrow">12 套风格</span> <span aria-hidden="true">→</span></a></li>
@@ -284,17 +283,16 @@
 
                 <article class="work" id="research" aria-labelledby="research-title">
                     <div class="work__body">
-                        <p class="eyebrow" data-i18n="research_type">行业情报与研究</p>
                         <h3 id="research-title">Topmind Research</h3>
-                        <p data-i18n="index_research">把公告、论文和工具更新整理成简报。遇到值得深挖的问题，再对照原文，列出证据和出处。</p>
+                        <p data-i18n="index_research">从公告和论文整理简报，回到原文核实结论。</p>
                         <div class="actions">
                             <a class="text-link" href="https://github.com/topmindspace/topmind-research#安装" target="_blank" rel="noopener noreferrer"><span data-i18n="install_guide">安装指南</span> <span aria-hidden="true">↗</span></a>
-                            <a class="text-link text-link--muted" href="https://www.npmjs.com/package/@topmindspace/topmind-research" target="_blank" rel="noopener noreferrer">npm <span aria-hidden="true">↗</span></a>
-                            <a class="text-link text-link--muted" href="https://github.com/topmindspace/topmind-research" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="text-link text-link--muted" href="https://www.npmjs.com/package/@topmindspace/topmind-research" target="_blank" rel="noopener noreferrer">npm</a>
+                            <a class="text-link text-link--muted" href="https://github.com/topmindspace/topmind-research" target="_blank" rel="noopener noreferrer">GitHub</a>
                         </div>
                     </div>
                     <details class="work__details">
-                        <summary data-i18n="research_modes">查看两种研究模式</summary>
+                        <summary data-i18n="research_modes">2 种研究模式</summary>
                         <ol class="detail-steps">
                             <li data-i18n="research_mode_collect">collect：按信源配置采集官方公告、论文与工具更新，去重聚合成简报</li>
                             <li data-i18n="research_mode_analyze">analyze：围绕明确问题精读并横向对比，输出带置信度与核验事实表的研究报告</li>
@@ -302,28 +300,26 @@
                     </details>
                 </article>
             </div>
-            <p class="resource-link" id="topstream"><a class="text-link" href="https://github.com/topmindspace/topstream" target="_blank" rel="noopener noreferrer">topstream <span aria-hidden="true">↗</span></a><span data-i18n="topstream_desc">我的 AI 研究笔记、动手实验和开源收藏</span></p>
+            <p class="resource-link" id="topstream"><a class="text-link" href="https://github.com/topmindspace/topstream" target="_blank" rel="noopener noreferrer">topstream <span aria-hidden="true">↗</span></a><span data-i18n="topstream_desc">研究笔记、实验与开源收藏</span></p>
         </section>
 
         <section class="wrap section" id="bots" tabindex="-1" aria-labelledby="bots-title">
-            <div class="section__head">
-                <p class="eyebrow" lang="en">Grok Bots</p>
-                <h2 class="headline" id="bots-title" data-number="04">X Pulse</h2>
-                <p class="section__lead" data-i18n="bots_lead">用交互表盘回放 X 上的个人动态，或追踪一个公共话题。</p>
+            <div class="section__head section__head--split">
+                <h2 class="headline" id="bots-title">X Pulse</h2>
+                <a class="text-link" href="https://github.com/topmindspace/x-pulse-bot" target="_blank" rel="noopener noreferrer"><span data-i18n="bot_source">渲染器源码</span> <span aria-hidden="true">↗</span></a>
             </div>
             <div class="bot-grid">
                 <article class="bot bot--personal">
-                    <h3 data-i18n="personal_title">个人版</h3>
-                    <p data-i18n="personal_desc">回放最多 7 天的个人动态，在同一张表盘查看发帖、回复、引用和互动。支持切换风格与配乐。</p>
-                    <a class="btn btn--bot" href="https://x.ai/bot/WXXQICyJA3NiSUumZ8uPq" target="_blank" rel="noopener noreferrer"><span data-i18n="personal_open">打开个人版</span> <span aria-hidden="true">↗</span></a>
+                    <h3 data-i18n="personal_title">个人动态</h3>
+                    <p data-i18n="personal_desc">在表盘上回看近 7 天的发帖、回复与互动。</p>
+                    <a class="btn btn--bot" href="https://x.ai/bot/WXXQICyJA3NiSUumZ8uPq" target="_blank" rel="noopener noreferrer"><span data-i18n="personal_open">回看动态</span> <span aria-hidden="true">↗</span></a>
                 </article>
                 <article class="bot bot--public">
-                    <h3 data-i18n="public_title">公共版</h3>
-                    <p data-i18n="public_desc">输入一个话题，探索它过去 24 小时在 X 上的估算热度。查看互动表盘、热门帖子与带配乐的概览视频。</p>
-                    <a class="btn btn--bot" href="https://x.ai/bot/xddKCOqGlqVtILAv4O3Lq" target="_blank" rel="noopener noreferrer"><span data-i18n="public_open">打开公共版</span> <span aria-hidden="true">↗</span></a>
+                    <h3 data-i18n="public_title">话题热度</h3>
+                    <p data-i18n="public_desc">查看过去 24 小时的话题热度估算与热帖。</p>
+                    <a class="btn btn--bot" href="https://x.ai/bot/xddKCOqGlqVtILAv4O3Lq" target="_blank" rel="noopener noreferrer"><span data-i18n="public_open">探索话题</span> <span aria-hidden="true">↗</span></a>
                 </article>
             </div>
-            <p class="bot-source"><a class="text-link" href="https://github.com/topmindspace/x-pulse-bot" target="_blank" rel="noopener noreferrer"><span data-i18n="bot_source">查看 X Pulse 渲染器源码</span> <span aria-hidden="true">↗</span></a></p>
         </section>
 
     </main>

@@ -47,10 +47,10 @@
         mobile.addEventListener('change', () => setMenu(false));
         document.addEventListener('i18n:applied', () => setMenu(open));
         document.addEventListener('click', (event) => {
-            if (open && !header.contains(event.target)) setMenu(false);
+            if (open && !nav.contains(event.target) && !burger.contains(event.target)) setMenu(false);
         });
         document.addEventListener('focusin', (event) => {
-            if (open && !header.contains(event.target)) setMenu(false);
+            if (open && !nav.contains(event.target) && !burger.contains(event.target)) setMenu(false);
         });
         header.addEventListener('keydown', (event) => {
             if (event.key !== 'Escape' || !open) return;

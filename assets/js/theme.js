@@ -1,34 +1,89 @@
-// Set the theme before the stylesheet paints, then wire up the control.
+// Apply the visitor's local clock before the stylesheet paints.
 (() => {
     const root = document.documentElement;
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    const system = matchMedia('(prefers-color-scheme: dark)');
-    const systemTheme = () => system.matches ? 'dark' : 'light';
-    let saved;
-    try { saved = localStorage.getItem('topmind-theme'); } catch {}
-    let manual = saved === 'dark' || saved === 'light' ? saved : null;
-    let toggle;
+    const key = 'topmind-theme';
+    const modeFor = value => value === 'dark' || value === 'light' ? value : 'auto';
+    let mode = 'auto';
+    let timer;
+    let options;
+    try { mode = modeFor(localStorage.getItem(key)); } catch {}
 
-    function apply(theme) {
-        root.dataset.theme = theme;
-        if (themeColor) themeColor.content = theme === 'dark' ? '#161a14' : '#f7f7ef';
-        toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
+    function refresh() {
+        clearTimeout(timer);
+        let theme = mode;
+        if (mode === 'auto') {
+            const now = new Date();
+            const hour = now.getHours();
+            theme = hour >= 6 && hour < 18 ? 'light' : 'dark';
+            // Re-read local time on the minute, including after a time zone change.
+            timer = setTimeout(refresh, 60000 - now.getTime() % 60000);
+        }
+        if (root.dataset.theme !== theme) {
+            root.dataset.theme = theme;
+            if (themeColor) themeColor.content = theme === 'dark' ? '#161a14' : '#f7f7ef';
+        }
+        options?.querySelectorAll('[data-mode]').forEach(button => {
+            button.setAttribute('aria-pressed', String(mode === button.dataset.mode));
+        });
     }
 
-    apply(manual ?? systemTheme());
-    system.addEventListener('change', () => {
-        if (!manual) apply(systemTheme());
+    refresh();
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+            try { mode = modeFor(localStorage.getItem(key)); } catch {}
+        }
+        refresh();
+    });
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) refresh();
+    });
+    window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) {
+            mode = modeFor(event.newValue);
+            refresh();
+        }
     });
 
     document.addEventListener('DOMContentLoaded', () => {
-        toggle = document.getElementById('themeToggle');
-        if (!toggle) return;
-        toggle.hidden = false;
-        toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+        const toggle = document.getElementById('themeToggle');
+        options = document.getElementById('themeOptions');
+        if (!toggle || !options) return;
+        const picker = toggle.parentElement;
+        picker.hidden = false;
+        refresh();
+
+        function setOpen(open) {
+            options.hidden = !open;
+            toggle.setAttribute('aria-expanded', String(open));
+        }
         toggle.addEventListener('click', () => {
-            manual = root.dataset.theme === 'dark' ? 'light' : 'dark';
-            apply(manual);
-            try { localStorage.setItem('topmind-theme', manual); } catch {}
+            toggle.focus({ preventScroll: true });
+            setOpen(options.hidden);
         });
+        options.addEventListener('click', event => {
+            const choice = event.target.closest('[data-mode]');
+            if (!choice) return;
+            mode = choice.dataset.mode;
+            try {
+                if (mode === 'auto') localStorage.removeItem(key);
+                else localStorage.setItem(key, mode);
+            } catch {}
+            refresh();
+            setOpen(false);
+            toggle.focus();
+        });
+        picker.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !options.hidden) {
+                setOpen(false);
+                toggle.focus();
+            }
+        });
+        function dismiss(event) {
+            if (!options.hidden && !picker.contains(event.target)) setOpen(false);
+        }
+        document.addEventListener('click', dismiss);
+        document.addEventListener('focusin', dismiss);
     }, { once: true });
 })();
