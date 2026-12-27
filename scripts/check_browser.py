@@ -37,12 +37,26 @@ def check_copy(page, locale):
     assert not mismatches, (locale, mismatches)
 
 
+def check_theme(page, theme):
+    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+    expect(page.locator("#themeToggle")).to_have_attribute("aria-pressed", str(theme == "dark").lower())
+    assert page.evaluate("""() => {
+        const bg = getComputedStyle(document.documentElement).getPropertyValue('--page').trim();
+        return document.querySelector('meta[name="theme-color"]').content === bg;
+    }"""), "Browser theme color must match the page"
+    icon = page.locator('link[rel="icon"]').evaluate("el => el.href")
+    assert page.locator(".wordmark .mark").evaluate_all("""(marks, icon) =>
+        marks.length === 2 && marks.every(mark => getComputedStyle(mark).backgroundImage.includes(icon))
+    """, icon), "Header, footer and tab must share the same site icon"
+
+
 def exercise(browser, url, target, width):
     page = browser.new_page(viewport={"width": width, "height": 900}, color_scheme="light")
     page.set_default_timeout(7000)
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.goto(url, wait_until="load")
+    check_theme(page, "light")
     check_copy(page, "zh")
     expect(page.locator("h1")).to_have_text("Super Kanban")
     expect(page.locator("#kanban-demo")).to_be_in_viewport()
@@ -80,7 +94,7 @@ def exercise(browser, url, target, width):
             page.locator("#langToggle").click()
             expect(page.locator("html")).to_have_attribute("lang", "en")
             page.locator("#themeToggle").click()
-            expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+            check_theme(page, "dark")
             check_copy(page, "en")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.locator("#sessions").screenshot(path=str(target / f"sources-{width}-{locale}.png"))
@@ -103,7 +117,7 @@ def exercise(browser, url, target, width):
     page.locator("#presentation summary").click()
     page.locator('#presentation a[href="presentation/#beautify"]').click()
     expect(page.locator("html")).to_have_attribute("lang", "en")
-    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    check_theme(page, "dark")
     expect(page.locator("#beautify")).to_be_in_viewport()
     check_copy(page, "en")
     page.locator('a[href="#install"]').click()
@@ -119,7 +133,7 @@ def exercise(browser, url, target, width):
     expect(page.locator("html")).to_have_attribute("lang", "zh-CN")
     check_copy(page, "zh")
     page.locator(".topbar .wordmark").click()
-    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    check_theme(page, "dark")
     page.locator('button[aria-controls="minimax-board"]').click()
     page.locator("#minimax-board").click()
     page.wait_for_url("**/kanban-minimax.webp")

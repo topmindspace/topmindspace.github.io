@@ -8,7 +8,7 @@
   <meta name="description" data-i18n-meta="content:pp_meta_description" content="用同一份材料制作单文件 HTML 幻灯片和可编辑的 PPTX。查看汇报、研究和架构样张，比较 12 套风格及旧稿重排效果。">
   <meta name="author" content="TopMindSpace">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#f7f7ef">
   <link rel="canonical" href="https://topmindspace.github.io/presentation/">
 
   <meta property="og:title" data-i18n-meta="content:pp_meta_title" content="Topmind Presentation｜HTML 幻灯片与可编辑 PPTX">
@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://topmindspace.github.io/assets/img/presentation/sample-presentation.jpg">
   <meta name="twitter:site" content="@mspd4100">
 
-  <link rel="icon" type="image/svg+xml" href="../assets/img/work/mark.svg">
+  <link rel="icon" type="image/png" href="../assets/img/work/mark.png">
   <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/home.css">
 
@@ -47,7 +47,7 @@
 
     <header class="topbar" id="nav">
         <div class="wrap topbar__inner">
-            <a href="../" class="wordmark"><span class="mark" aria-hidden="true">✳</span>topmindspace</a>
+            <a href="../" class="wordmark"><span class="mark" aria-hidden="true"></span>topmindspace</a>
             <nav class="topbar__links" id="navLinks" data-i18n-attr="aria-label:nav_aria_label" aria-label="主导航">
                 <a class="nav__link" href="../#dsh-plugins" data-i18n="nav_dsh">Super Kanban</a>
                 <a class="nav__link" href="../#projects" data-i18n="nav_projects">更多项目</a>
@@ -57,8 +57,13 @@
             <div class="topbar__actions">
                 <a class="topbar__github" href="https://github.com/topmindspace" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                 <button class="icon-btn" id="langToggle" type="button" hidden aria-label="切换到英文"><span id="langCurrent">EN</span></button>
-                <button class="icon-btn" id="themeToggle" type="button" hidden data-i18n-attr="aria-label:theme_aria" aria-label="深色模式" aria-pressed="false"><span aria-hidden="true" class="when-light">☾</span><span aria-hidden="true" class="when-dark">☀</span></button>
-                <button class="icon-btn topbar__burger" id="navBurger" type="button" hidden data-open-label="打开菜单" data-close-label="关闭菜单" data-i18n-attr="data-open-label:menu_open;data-close-label:menu_close" aria-expanded="false" aria-controls="navLinks" aria-label="打开菜单"><span aria-hidden="true">☰</span></button>
+                <button class="icon-btn" id="themeToggle" type="button" hidden data-i18n-attr="aria-label:theme_aria" aria-label="深色模式" aria-pressed="false">
+                    <svg class="when-light" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
+                    <svg class="when-dark" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                </button>
+                <button class="icon-btn topbar__burger" id="navBurger" type="button" hidden data-open-label="打开菜单" data-close-label="关闭菜单" data-i18n-attr="data-open-label:menu_open;data-close-label:menu_close" aria-expanded="false" aria-controls="navLinks" aria-label="打开菜单">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path class="menu-open" d="M3 6h18M3 12h18M3 18h18"/><path class="menu-close" d="M5 5l14 14M5 19L19 5"/></svg>
+                </button>
             </div>
         </div>
     </header>
@@ -209,7 +214,7 @@
     <footer class="footer">
         <div class="wrap footer__inner">
             <div>
-                <a class="wordmark" href="../"><span class="mark" aria-hidden="true">✳</span>topmindspace</a>
+                <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span>topmindspace</a>
                 <p data-i18n="footer_tagline">鸡骑猫 · 写代码，做实验，偶尔钓鱼。</p>
             </div>
             <nav class="footer__links" data-i18n-attr="aria-label:footer_links" aria-label="外部链接">
