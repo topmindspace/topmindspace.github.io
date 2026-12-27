@@ -47,11 +47,11 @@ python3 -B scripts/check_browser.py
 ## Maintenance
 
 - Keep [home](index.html) and [presentation](presentation/index.html) copy in sync with [Chinese](i18n/zh.json), [English](i18n/en.json) and the [sitemap](sitemap.xml). Shared styles live in [home.css](assets/css/home.css). Preserve legacy anchors and the redirects under `/tms-skills/`.
-- Browser checks cover both boards, session sources, octopus views, mobile menu, language, theme and presentation controls. Set `PREVIEW_DIR` to keep screenshots. CI retains previews for seven days and checks plugin links without signing in.
+- Browser checks cover both boards, session sources, the gallery banner and interactive links, mobile menu, language, theme and presentation controls. Set `PREVIEW_DIR` to keep screenshots. CI retains previews for seven days and checks plugin links without signing in.
 - GitHub Pages serves the root of `main`. Review the PR and CI before merging and verify the deployed pages signed out. Product repositories maintain version and installation details.
 
 ## Artwork
 
 The [app icons](https://github.com/topmindspace/dsh-super-kanban/tree/main/docs/media) and [screenshots](https://github.com/topmindspace/dsh-super-kanban/tree/main/docs/screenshots) come from the public Super Kanban demo. Riverside Night Market is fictional. Verify session support against `docs/LOCAL-TOOLS.md` at the released tags.
 
-[OC-8](https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/oc8/models/gpt-6-1-sol/stills) · [Ember Signal](https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/optimus-prime-2007/models/gpt-6-2-sol) · [Super Kanban](https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/cover.png) · [Topmind Handoff](https://github.com/topmindspace/topmind-handoff/blob/main/assets/cover.jpg)
+[Awesome AI Recreations concept banner](https://github.com/topmindspace/awesome-ai-recreations/blob/main/assets/covers/awesome-ai-recreations-cover.jpg) · [Ember Signal](https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/optimus-prime-2007/models/gpt-6-2-sol) · [Super Kanban](https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/cover.png) · [Topmind Handoff](https://github.com/topmindspace/topmind-handoff/blob/main/assets/cover.jpg)

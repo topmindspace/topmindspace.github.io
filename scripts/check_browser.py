@@ -84,14 +84,21 @@ def exercise(browser, url, target, width):
             check_copy(page, "en")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.locator("#sessions").screenshot(path=str(target / f"sources-{width}-{locale}.png"))
-    for view in ("oc-shell", "oc-arm", "oc-body"):
-        control = page.locator(f'button[aria-controls="{view}"]')
-        control.press("Enter")
-        expect(control).to_have_attribute("aria-pressed", "true")
-        expect(page.locator(".specimen img:visible")).to_have_count(1)
-        image = page.locator("#" + view)
-        expect(image).to_be_visible()
-        image.evaluate("img => img.decode()")
+    card = page.locator("#recreations")
+    gallery = "https://topmindspace.github.io/awesome-ai-recreations/"
+    expect(card.locator("a.work__media")).to_have_attribute("href", gallery)
+    expect(card.locator('a[href*="/cases/oc8/"]')).to_be_visible()
+    expect(card.locator('a[href*="/cases/v8/"]')).to_be_visible()
+    banner = card.locator("img")
+    expect(banner).to_have_attribute("src", "assets/img/work/awesome-ai-recreations-cover.jpg")
+    banner.scroll_into_view_if_needed()
+    assert banner.evaluate("""async img => {
+        await img.decode();
+        const box = img.parentElement.getBoundingClientRect();
+        return img.naturalWidth === 2048 && img.naturalHeight === 768 &&
+            Math.abs(box.height - box.width * img.naturalHeight / img.naturalWidth) < 1;
+    }"""), "The project banner must fit the card without cropping"
+    card.screenshot(path=str(target / f"recreations-{width}.png"))
     expect(page.locator("#dsh-board")).to_be_visible()
     page.locator("#presentation summary").click()
     page.locator('#presentation a[href="presentation/#beautify"]').click()

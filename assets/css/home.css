@@ -172,52 +172,6 @@ button { color: inherit; font: inherit; }
 .source-limits p { margin-bottom: 10px; }
 #sessions a { color: var(--blue); }
 .kanban-links { display: flex; flex-wrap: wrap; gap: 0 26px; padding-bottom: 32px; }
-.specimen { position: relative; background: #faf9f6; color: #1b1b19; --muted: #5c5b56; --soft: #eceae5; --accent-ink: #aa390c; }
-.specimen__art {
-    display: block;
-    position: relative;
-    aspect-ratio: 2.54;
-    border-radius: var(--radius);
-    overflow: clip;
-}
-.specimen__art img { height: 100%; width: 100%; object-fit: cover; }
-.specimen__art #oc-body {
-    position: absolute;
-    width: 116%;
-    max-width: none;
-    height: auto;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-.specimen__art {
-    mix-blend-mode: multiply;
-    mask-image: radial-gradient(ellipse, black 57%, transparent 73%);
-}
-.specimen__art:focus-visible { mask-image: none; }
-.specimen figcaption, .specimen__views {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-.specimen figcaption { gap: 6px; padding-inline: 16px; border-bottom: 1px solid var(--line); }
-.specimen__name { font: 600 .8rem/1.4 var(--mono); }
-.specimen__name::before { content: "+"; margin-right: 8px; color: var(--accent-ink); font-size: 1rem; }
-.specimen__views { gap: 2px; }
-.specimen__views button {
-    padding: 0 11px;
-    min-height: 44px;
-    color: var(--muted);
-    font-size: .82rem;
-    font-weight: 600;
-    background: none;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    cursor: pointer;
-}
-.specimen__views button:hover { color: var(--ink); background: var(--soft); }
-.specimen__views [aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
-.specimen .text-link { font-size: .82rem; }
 .lede { max-width: 45ch; color: var(--muted); font-size: clamp(1rem, 1.42vw, 1.16rem); line-height: 1.7; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
 .home-hero .actions { margin-top: clamp(20px, 2vw, 30px); gap: 12px 25px; }
@@ -261,13 +215,11 @@ button { color: inherit; font: inherit; }
     display: block;
     overflow: hidden;
     width: 100%;
-    aspect-ratio: 2.14;
+    aspect-ratio: 8 / 3;
 }
-.work__media img { width: 100%; height: 100%; object-fit: cover; }
-.work__media--desktop { container-type: inline-size; aspect-ratio: auto; }
-.work__media--desktop img { height: calc(100cqi / 2.54 + 45px); object-position: center 22%; }
+.work__media img { width: 100%; height: 100%; object-fit: contain; }
+.work__media--desktop img { object-fit: cover; object-position: center 22%; }
 .work__media--cover { background: #edeae0; border-bottom: 1px solid var(--line); }
-.work__media--cover img { object-fit: contain; }
 a.work__media:focus-visible { outline-offset: -5px; outline-color: #ee591b; }
 a.work__media:hover img { filter: brightness(1.045); }
 .work__body { display: flex; flex: 1; flex-direction: column; align-items: start; gap: 8px; padding: var(--card-pad); }
@@ -422,10 +374,6 @@ kbd { display: grid; place-items: center; min-width: 32px; min-height: 32px; bor
 .copy-status:not(:empty) { margin-top: 8px; }
 
 @media (min-width: 641px) and (max-width: 1130px), (max-width: 520px) {
-    .specimen__name { position: absolute; top: 8px; left: 8px; background: #faf9f6ed; color: #1b1b19; padding: 3px 6px; border-radius: 6px; font-size: .7rem; }
-    .specimen__name::before { display: none; }
-    .specimen__views button { padding-inline: 8px; }
-    .specimen figcaption { padding-inline: 10px; }
     .home-hero .actions { gap: 0 12px; }
     .home-hero .actions a { font-size: .82rem; }
     .home-hero .btn { padding-inline: 13px; gap: .45em; }
@@ -475,7 +423,6 @@ kbd { display: grid; place-items: center; min-width: 32px; min-height: 32px; bor
     .kanban-steps { gap: 18px; }
     .kanban-info .headline { margin-bottom: 12px; }
     .kanban-links { gap: 0 18px; padding-bottom: 22px; }
-    .specimen { width: 100%; }
     .home-hero .lede { max-width: 32em; }
     .detail-hero .actions { gap: 8px 14px; }
     .detail-hero__inner { grid-template-columns: 1fr; }

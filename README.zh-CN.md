@@ -47,11 +47,11 @@ python3 -B scripts/check_browser.py
 ## 维护
 
 - 修改 [首页](index.html) 或 [演示页](presentation/index.html) 时同步更新 [中文](i18n/zh.json)、[英文](i18n/en.json) 和 [站点地图](sitemap.xml)。共享样式在 [home.css](assets/css/home.css)。保留旧锚点和 `/tms-skills/` 跳转。
-- 浏览器检查覆盖双端看板切换、会话来源说明、机械章鱼视角、移动菜单、语言、主题和演示页操作。用 `PREVIEW_DIR` 指定截图目录。CI 截图保留七天，插件链接按匿名访客验证。
+- 浏览器检查覆盖双端看板切换、会话来源说明、作品集横幅和互动入口、移动菜单、语言、主题和演示页操作。用 `PREVIEW_DIR` 指定截图目录。CI 截图保留七天，插件链接按匿名访客验证。
 - GitHub Pages 从 `main` 根目录发布。合并前检查 PR 和 CI，部署后匿名打开线上页面。安装和版本信息以各产品仓库为准。
 
 ## 素材来源
 
 Super Kanban 的[客户端图标](https://github.com/topmindspace/dsh-super-kanban/tree/main/docs/media)和[双端截图](https://github.com/topmindspace/dsh-super-kanban/tree/main/docs/screenshots)来自项目公开演示。「河畔夜市」为虚构项目。更新会话范围时对照正式发布标签下的 `docs/LOCAL-TOOLS.md`。
 
-[机械章鱼](https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/oc8/models/gpt-6-1-sol/stills) · [《余烬信号》](https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/optimus-prime-2007/models/gpt-6-2-sol) · [Super Kanban](https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/cover.png) · [Topmind Handoff](https://github.com/topmindspace/topmind-handoff/blob/main/assets/cover.jpg)
+[Awesome AI Recreations 概念横幅](https://github.com/topmindspace/awesome-ai-recreations/blob/main/assets/covers/awesome-ai-recreations-cover.jpg) · [《余烬信号》](https://github.com/topmindspace/awesome-ai-recreations/tree/main/cases/optimus-prime-2007/models/gpt-6-2-sol) · [Super Kanban](https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/cover.png) · [Topmind Handoff](https://github.com/topmindspace/topmind-handoff/blob/main/assets/cover.jpg)
