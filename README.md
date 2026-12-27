@@ -28,7 +28,7 @@ The apps install independently and keep data separate by default. New DSH boards
 
 ## Preview and checks
 
-The site uses static HTML, CSS and JavaScript. Chinese is the default language. The theme follows the system until you change it. Both preferences persist in the browser.
+The site uses static HTML, CSS and JavaScript. Chinese is the default language. The theme switches to light at 06:00 and dark at 18:00 on the visitor’s local clock. No location access is needed. The browser remembers manual language and theme choices. Choose “Local time” to resume automatic switching.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1

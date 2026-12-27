@@ -39,7 +39,6 @@ def check_copy(page, locale):
 
 def check_theme(page, theme):
     expect(page.locator("html")).to_have_attribute("data-theme", theme)
-    expect(page.locator("#themeToggle")).to_have_attribute("aria-pressed", str(theme == "dark").lower())
     assert page.evaluate("""() => {
         const bg = getComputedStyle(document.documentElement).getPropertyValue('--page').trim();
         return document.querySelector('meta[name="theme-color"]').content === bg;
@@ -50,8 +49,52 @@ def check_theme(page, theme):
     """, icon), "Header, footer and tab must share the same site icon"
 
 
+def choose_theme(page, mode):
+    page.locator("#themeToggle").click()
+    page.locator(f'[data-mode="{mode}"]').click()
+    expect(page.locator("#themeOptions")).to_be_hidden()
+    expect(page.locator(f'[data-mode="{mode}"]')).to_have_attribute("aria-pressed", "true")
+
+
+def check_daylight(browser, url):
+    # The same instant should render different themes in different time zones,
+    # even if the system color scheme disagrees with the local clock.
+    for zone, start, end in (("Asia/Shanghai", "dark", "light"),
+                             ("America/La_Paz", "light", "dark")):
+        page = browser.new_page(timezone_id=zone, color_scheme=end)
+        page.clock.install(time="2026-07-01T21:58:00Z")
+        page.clock.pause_at("2026-07-01T21:59:59Z")
+        page.goto(url)
+        check_theme(page, start)
+        page.clock.fast_forward(1000)
+        check_theme(page, end)
+        page.clock.resume()
+        choose_theme(page, start)
+        page.reload()
+        check_theme(page, start)
+        choose_theme(page, "auto")
+        check_theme(page, end)
+        assert page.evaluate("localStorage.getItem('topmind-theme')") is None
+        page.locator("#themeToggle").press("Enter")
+        page.keyboard.press("Escape")
+        expect(page.locator("#themeToggle")).to_be_focused()
+        expect(page.locator("#themeOptions")).to_be_hidden()
+        page.close()
+
+
+def check_selection(page):
+    active = page.locator('.nav__link[aria-current="location"]')
+    expect(active).to_have_count(1)
+    assert active.evaluate("""node => {
+        const style = getComputedStyle(node);
+        return style.boxShadow === 'none' && style.borderBottomWidth === '0px' &&
+            style.borderInlineStartWidth === '0px' && style.textDecorationLine === 'none';
+    }"""), "The selected navigation link must not have an accent bar"
+
+
 def exercise(browser, url, target, width):
-    page = browser.new_page(viewport={"width": width, "height": 900}, color_scheme="light")
+    page = browser.new_page(viewport={"width": width, "height": 900}, timezone_id="UTC")
+    page.clock.set_fixed_time("2026-07-01T12:00:00Z")
     page.set_default_timeout(7000)
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
@@ -59,6 +102,8 @@ def exercise(browser, url, target, width):
     check_theme(page, "light")
     check_copy(page, "zh")
     expect(page.locator("h1")).to_have_text("Super Kanban")
+    if width > 780:
+        check_selection(page)
     expect(page.locator("#kanban-demo")).to_be_in_viewport()
     page.screenshot(path=str(target / f"home-{width}.png"))
     for host in ("minimax", "dsh"):
@@ -87,13 +132,19 @@ def exercise(browser, url, target, width):
         expect(page.locator("#navBurger")).to_be_focused()
         page.locator("#navBurger").click()
         expect(page.locator("#navBurger")).to_have_attribute("aria-expanded", "true")
+        check_selection(page)
+        page.locator("#themeToggle").click()
+        expect(page.locator("#navLinks")).to_be_hidden()
+        expect(page.locator("#themeOptions")).to_be_in_viewport(ratio=1)
+        page.locator("#navBurger").click()
+        expect(page.locator("#themeOptions")).to_be_hidden()
     page.locator('nav a[href="#dsh-plugins"]').click()
     page.wait_for_url("**/#dsh-plugins")
     for locale in ("zh", "en"):
         if locale == "en":
             page.locator("#langToggle").click()
             expect(page.locator("html")).to_have_attribute("lang", "en")
-            page.locator("#themeToggle").click()
+            choose_theme(page, "dark")
             check_theme(page, "dark")
             check_copy(page, "en")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -152,6 +203,7 @@ def main():
         threading.Thread(target=server.serve_forever,daemon=True).start()
         try:
             browser = pw.chromium.launch(executable_path=chrome,headless=True)
+            check_daylight(browser, f"http://127.0.0.1:{server.server_port}/")
             for width in (390,1440):
                 exercise(browser,f"http://127.0.0.1:{server.server_port}/",target,width)
             browser.close()

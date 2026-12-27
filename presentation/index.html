@@ -57,10 +57,17 @@
             <div class="topbar__actions">
                 <a class="topbar__github" href="https://github.com/topmindspace" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                 <button class="icon-btn" id="langToggle" type="button" hidden aria-label="切换到英文"><span id="langCurrent">EN</span></button>
-                <button class="icon-btn" id="themeToggle" type="button" hidden data-i18n-attr="aria-label:theme_aria" aria-label="深色模式" aria-pressed="false">
-                    <svg class="when-light" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
-                    <svg class="when-dark" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-                </button>
+                <div class="theme-picker" hidden>
+                    <button class="icon-btn" id="themeToggle" type="button" aria-expanded="false" aria-controls="themeOptions" data-i18n-attr="aria-label:theme_aria;title:theme_aria" aria-label="外观" title="外观">
+                        <svg class="when-dark" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
+                        <svg class="when-light" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                    </button>
+                    <div id="themeOptions" role="group" data-i18n-attr="aria-label:theme_aria" aria-label="外观" hidden>
+                        <button type="button" data-mode="auto"><span data-i18n="theme_auto">按当地时间</span><small data-i18n="theme_hours">日间 06:00–18:00</small></button>
+                        <button type="button" data-mode="light"><span data-i18n="theme_light">日间</span></button>
+                        <button type="button" data-mode="dark"><span data-i18n="theme_dark">夜间</span></button>
+                    </div>
+                </div>
                 <button class="icon-btn topbar__burger" id="navBurger" type="button" hidden data-open-label="打开菜单" data-close-label="关闭菜单" data-i18n-attr="data-open-label:menu_open;data-close-label:menu_close" aria-expanded="false" aria-controls="navLinks" aria-label="打开菜单">
                     <svg aria-hidden="true" viewBox="0 0 24 24"><path class="menu-open" d="M3 6h18M3 12h18M3 18h18"/><path class="menu-close" d="M5 5l14 14M5 19L19 5"/></svg>
                 </button>
@@ -73,24 +80,24 @@
             <div class="wrap detail-hero__inner">
                 <div class="detail-hero__copy">
                     <a class="text-link text-link--muted" href="../" data-i18n="pp_back">← 返回首页</a>
-                    <p class="eyebrow">Topmind Presentation · <a class="text-link" href="https://github.com/topmindspace/topmind-presentation/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="link_latest">查看最新发布 ↗</a></p>
-                    <h1 id="pp-title" class="display" data-i18n="pp_title">可翻页的 HTML，可编辑的 PPTX。</h1>
-                    <p class="lede" data-i18n="pp_lede">把材料做成可翻页的单文件 HTML。需要继续改版式时，从同一份内容导出可编辑 PPTX。也能为已有演示文稿重新排版。</p>
+                    <p class="eyebrow">Topmind Presentation</p>
+                    <h1 id="pp-title" class="display" data-i18n="pp_title">HTML 演示与可编辑 PPTX</h1>
+                    <p class="lede" data-i18n="pp_lede">一份材料，生成两种格式。也可以保留旧稿内容，重新排版。</p>
                     <div class="actions">
                         <a class="btn btn--primary" href="#install" data-i18n="pp_cta_install">安装</a>
-                        <a class="btn btn--outline" href="#modes" data-i18n="pp_cta_gallery">先看样张</a>
-                        <a class="text-link" href="https://github.com/topmindspace/topmind-presentation" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta_github">在 GitHub 上查看</a>
+                        <a class="btn btn--outline" href="#modes" data-i18n="pp_cta_gallery">看样张</a>
+                        <a class="text-link" href="https://github.com/topmindspace/topmind-presentation" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta_github">GitHub</a>
                     </div>
                 </div>
                 <figure class="shot detail-hero__preview">
                     <img src="../assets/img/presentation/sample-presentation.jpg" width="1280" height="720" fetchpriority="high" data-i18n-attr="alt:pres_sample_a_alt" alt="演示模式样张：business-blue 风格的企业智能体采纳率趋势图">
                 </figure>
                 <nav class="detail-nav" data-i18n-attr="aria-label:detail_nav" aria-label="页内导航">
-                    <a class="text-link" href="#modes" data-i18n="pp_modes_eyebrow">三种成稿</a>
+                    <a class="text-link" href="#modes" data-i18n="pp_modes_eyebrow">成稿模式</a>
                     <a class="text-link" href="#styles" data-i18n="pp_styles_eyebrow">12 套风格</a>
-                    <a class="text-link" href="#dense" data-i18n="pp_dense_eyebrow">多图表与高密度</a>
+                    <a class="text-link" href="#dense" data-i18n="pp_dense_eyebrow">图表布局</a>
                     <a class="text-link" href="#simple" data-i18n="pp_simple_eyebrow">简单版式</a>
-                    <a class="text-link" href="#beautify" data-i18n="pp_beautify_eyebrow">已有 PPT 美化</a>
+                    <a class="text-link" href="#beautify" data-i18n="pp_beautify_eyebrow">旧稿重排</a>
                 </nav>
             </div>
         </section>
@@ -98,24 +105,21 @@
         <section class="section" id="modes" aria-labelledby="modes-title">
             <div class="wrap">
                 <div class="section__head">
-                    <span class="eyebrow" data-i18n="pp_modes_eyebrow">三种成稿</span>
-                    <h2 id="modes-title" class="headline" data-i18n="pp_modes_title">先定模式，再写页。</h2>
-                    <p class="body" data-i18n="pp_modes_lead">下面三张来自仓库的演示、研究和架构样张。</p>
+                    <h2 id="modes-title" class="headline" data-i18n="pp_modes_title">三种成稿模式</h2>
                 </div>
                 <ul class="samples">
-                    <li><figure class="shot"><img src="../assets/img/presentation/sample-presentation.jpg" width="1280" height="720" loading="lazy" data-i18n-attr="alt:pres_sample_a_alt" alt="演示模式样张：business-blue 风格的企业智能体采纳率趋势图"><figcaption><strong data-i18n="pp_mode_a_t">A · 演示</strong><span data-i18n="pp_mode_a_d">台上讲的演示，每屏一个主张。</span></figcaption></figure></li>
-                    <li><figure class="shot"><img src="../assets/img/presentation/sample-report.jpg" width="1280" height="720" loading="lazy" data-i18n-attr="alt:pres_sample_b_alt" alt="研究模式样张：mckinsey 风格的各业务域价值对比图"><figcaption><strong data-i18n="pp_mode_b_t">B · 研究</strong><span data-i18n="pp_mode_b_d">研究报告，图表带来源和结论条。</span></figcaption></figure></li>
-                    <li><figure class="shot"><img src="../assets/img/presentation/sample-architecture.jpg" width="1280" height="720" loading="lazy" data-i18n-attr="alt:pres_sample_c_alt" alt="架构模式样张：graphite-dark 风格的四层架构与横切护栏"><figcaption><strong data-i18n="pp_mode_c_t">C · 架构</strong><span data-i18n="pp_mode_c_d">架构说明，以拓扑、泳道和分层图为主。</span></figcaption></figure></li>
+                    <li><figure class="shot"><img src="../assets/img/presentation/sample-presentation.jpg" width="1280" height="720" loading="lazy" data-i18n-attr="alt:pres_sample_a_alt" alt="演示模式样张：business-blue 风格的企业智能体采纳率趋势图"><figcaption><strong data-i18n="pp_mode_a_t">演示</strong><span data-i18n="pp_mode_a_d">每页讲清一个观点。</span></figcaption></figure></li>
+                    <li><figure class="shot"><img src="../assets/img/presentation/sample-report.jpg" width="1280" height="720" loading="lazy" data-i18n-attr="alt:pres_sample_b_alt" alt="研究模式样张：mckinsey 风格的各业务域价值对比图"><figcaption><strong data-i18n="pp_mode_b_t">研究</strong><span data-i18n="pp_mode_b_d">图表注明来源和结论。</span></figcaption></figure></li>
+                    <li><figure class="shot"><img src="../assets/img/presentation/sample-architecture.jpg" width="1280" height="720" loading="lazy" data-i18n-attr="alt:pres_sample_c_alt" alt="架构模式样张：graphite-dark 风格的四层架构与横切护栏"><figcaption><strong data-i18n="pp_mode_c_t">架构</strong><span data-i18n="pp_mode_c_d">用拓扑、泳道和分层图说明系统。</span></figcaption></figure></li>
                 </ul>
             </div>
         </section>
 
         <section class="section" id="styles" aria-labelledby="styles-title">
-            <div class="wrap">
+            <div class="wrap showcase">
                 <div class="section__head">
-                    <span class="eyebrow" data-i18n="pp_styles_eyebrow">12 套风格</span>
-                    <h2 id="styles-title" class="headline" data-i18n="pp_styles_title">同一份文件里切换风格。</h2>
-                    <p class="body" data-i18n="pp_styles_lead">亮色适合外发，深色适合大屏。下面是三种模式和12 套风格的矩阵。</p>
+                    <h2 id="styles-title" class="headline" data-i18n="pp_styles_title">12 套风格</h2>
+                    <p class="body" data-i18n="pp_styles_lead">在同一份 HTML 里切换风格，对照三种模式的排版。</p>
                 </div>
                 <figure class="matrix shot">
                     <img src="../assets/img/presentation/theme-overview.jpg" width="1480" height="2878" loading="lazy" data-i18n-attr="alt:pp_styles_alt" alt="Topmind Presentation 风格矩阵：演示、研究、架构三种模式与12 套风格">
@@ -126,41 +130,38 @@
         <section class="section" id="dense" aria-labelledby="dense-title">
             <div class="wrap">
                 <div class="section__head">
-                    <span class="eyebrow" data-i18n="pp_dense_eyebrow">多图表与高密度</span>
-                    <h2 id="dense-title" class="headline" data-i18n="pp_dense_title">一页放下几张图，仍然一眼读懂。</h2>
-                    <p class="body" data-i18n="pp_dense_lead">取自仓库里 22 页的「城市公交电动化复盘」示例：仪表盘、杂志版和简单页交替出现，信息密的页后面跟一页留白。</p>
+                    <h2 id="dense-title" class="headline" data-i18n="pp_dense_title">图表与留白</h2>
+                    <p class="body" data-i18n="pp_dense_lead">选自《城市公交电动化复盘》</p>
                 </div>
                 <ul class="samples">
-                    <li><figure class="shot"><img src="../assets/img/presentation/dense-dashboard.jpg" width="1440" height="743" loading="lazy" data-i18n-attr="alt:pp_dense_dash_alt" alt="仪表盘页：4 个关键数字、4 张图和一行解读"><figcaption><strong data-i18n="pp_dense_dash_t">仪表盘</strong><span data-i18n="pp_dense_dash_d">4 个关键数字、4 张图和一行解读，配色、坐标和图例共用。</span></figcaption></figure></li>
-                    <li><figure class="shot"><img src="../assets/img/presentation/dense-magazine.jpg" width="1440" height="743" loading="lazy" data-i18n-attr="alt:pp_dense_mag_alt" alt="杂志版页：插图、观点句、两个数字和带图标的要点"><figcaption><strong data-i18n="pp_dense_mag_t">杂志版</strong><span data-i18n="pp_dense_mag_d">一张插图、一句观点、两个数字和带图标的要点。</span></figcaption></figure></li>
-                    <li><figure class="shot"><img src="../assets/img/presentation/dense-focus.jpg" width="1440" height="743" loading="lazy" data-i18n-attr="alt:pp_dense_focus_alt" alt="简单页：一个大数字和一句解释"><figcaption><strong data-i18n="pp_dense_focus_t">简单页</strong><span data-i18n="pp_dense_focus_d">一个数字、一句解释，其余留白。</span></figcaption></figure></li>
+                    <li><figure class="shot"><img src="../assets/img/presentation/dense-dashboard.jpg" width="1440" height="743" loading="lazy" data-i18n-attr="alt:pp_dense_dash_alt" alt="仪表盘页：4 个关键数字、4 张图和一行解读"><figcaption><strong data-i18n="pp_dense_dash_t">仪表盘</strong><span data-i18n="pp_dense_dash_d">四张图共用配色与图例。</span></figcaption></figure></li>
+                    <li><figure class="shot"><img src="../assets/img/presentation/dense-magazine.jpg" width="1440" height="743" loading="lazy" data-i18n-attr="alt:pp_dense_mag_alt" alt="杂志版页：插图、观点句、两个数字和带图标的要点"><figcaption><strong data-i18n="pp_dense_mag_t">杂志版</strong><span data-i18n="pp_dense_mag_d">用插图和数字引出观点。</span></figcaption></figure></li>
+                    <li><figure class="shot"><img src="../assets/img/presentation/dense-focus.jpg" width="1440" height="743" loading="lazy" data-i18n-attr="alt:pp_dense_focus_alt" alt="简单页：一个大数字和一句解释"><figcaption><strong data-i18n="pp_dense_focus_t">简单页</strong><span data-i18n="pp_dense_focus_d">一个数字，一句解读。</span></figcaption></figure></li>
                 </ul>
             </div>
         </section>
 
         <section class="section" id="simple" aria-labelledby="simple-title">
-            <div class="wrap">
+            <div class="wrap showcase">
                 <div class="section__head">
-                    <span class="eyebrow" data-i18n="pp_simple_eyebrow">简单版式</span>
-                    <h2 id="simple-title" class="headline" data-i18n="pp_simple_title">一个数字、一句话或一个图标，就是一页。</h2>
-                    <p class="body" data-i18n="pp_simple_lead">简单页有 12 种变体：数字、观点、段落、图标和单图，可以左对齐、居中或分栏。下面是其中四种。</p>
+                    <h2 id="simple-title" class="headline" data-i18n="pp_simple_title">简单版式</h2>
+                    <p class="body" data-i18n="pp_simple_lead">12 种版式可选。这里用数字、观点、图标和单图各举一例。</p>
                 </div>
-                <figure class="matrix matrix--wide shot">
+                <figure class="matrix shot">
                     <img src="../assets/img/presentation/simple-layouts.jpg" width="1672" height="996" loading="lazy" data-i18n-attr="alt:pp_simple_alt" alt="四种简单页：大数字、居中观点句、图标加说明、单图加解读">
                 </figure>
             </div>
         </section>
 
         <section class="section" id="beautify" aria-labelledby="beautify-title">
-            <div class="wrap">
+            <div class="wrap showcase">
                 <div class="section__head">
-                    <span class="eyebrow" data-i18n="pp_beautify_eyebrow">已有 PPT 美化</span>
-                    <h2 id="beautify-title" class="headline" data-i18n="pp_beautify_title">只换版式，不改一个字。</h2>
-                    <p class="body" data-i18n="pp_beautify_lead">原稿只读。新稿出来前，每个字、每个数、图表数据、图片和演讲者备注都与原稿逐项核对。一页多图改成仪表盘或双图对照，表加图改成半表半图。</p>
+                    <h2 id="beautify-title" class="headline" data-i18n="pp_beautify_title">旧稿重排</h2>
+                    <p class="body" data-i18n="pp_beautify_lead">保留原稿，另存新稿。逐项核对文字、数据、图片与演讲者备注。</p>
                 </div>
-                <figure class="matrix matrix--wide shot">
+                <figure class="matrix shot">
                     <img src="../assets/img/presentation/beautify-before-after.jpg" width="1592" height="1377" loading="lazy" data-i18n-attr="alt:pp_beautify_alt" alt="运营复盘稿三页的美化前后对比：左边原稿，右边美化后">
-                    <figcaption data-i18n="pp_beautify_cap">每行左边是原稿，右边是美化后。</figcaption>
+                    <figcaption data-i18n="pp_beautify_cap">左为原稿，右为重排版。</figcaption>
                 </figure>
             </div>
         </section>
@@ -168,17 +169,15 @@
         <section class="section" aria-labelledby="tool-title">
             <div class="wrap">
                 <div class="section__head">
-                    <span class="eyebrow" data-i18n="pp_tool_eyebrow">HTML 顶栏工具栏</span>
-                    <h2 id="tool-title" class="headline" data-i18n="pp_tool_title">打开就能用的快捷键。</h2>
-                    <p class="body" data-i18n="pp_tool_lead">交付的 HTML 顶部自带工具栏，下面是各按钮和对应按键。</p>
+                    <h2 id="tool-title" class="headline" data-i18n="pp_tool_title">HTML 演示工具</h2>
                 </div>
                 <ul class="keys">
-                    <li class="key"><p class="key__name"><kbd>T</kbd><span data-i18n="pp_tool_theme">亮暗主题</span></p><p class="key__desc" data-i18n="pp_tool_theme_d">浅色适合外发，深色适合大屏，按文件记忆。</p></li>
-                    <li class="key"><p class="key__name"><kbd>☰</kbd><span data-i18n="pp_tool_style">风格选择</span></p><p class="key__desc" data-i18n="pp_tool_style_d">12 套风格实时切换，只改视觉，不动内容。</p></li>
-                    <li class="key"><p class="key__name"><kbd>P</kbd><span data-i18n="pp_tool_pptx">预览 PPTX</span></p><p class="key__desc" data-i18n="pp_tool_pptx_d">按页序列预览，可复制提示词回对话来导出。</p></li>
-                    <li class="key"><p class="key__name"><kbd>H</kbd><span data-i18n="pp_tool_help">PPT 生成指引</span></p><p class="key__desc" data-i18n="pp_tool_help_d">说明导出 PPTX 的两条通道与环境依赖。</p></li>
-                    <li class="key"><p class="key__name"><kbd>F</kbd><span data-i18n="pp_tool_full">全屏</span></p><p class="key__desc" data-i18n="pp_tool_full_d">沉浸式演示，方向键翻页。</p></li>
-                    <li class="key"><p class="key__name"><kbd>B</kbd><span data-i18n="pp_tool_fold">收起工具栏</span></p><p class="key__desc" data-i18n="pp_tool_fold_d">折叠成迷你条，位置按文件记忆。</p></li>
+                    <li class="key"><p class="key__name"><kbd>T</kbd><span data-i18n="pp_tool_theme">亮暗主题</span></p><p class="key__desc" data-i18n="pp_tool_theme_d">每份文件单独记忆。</p></li>
+                    <li class="key"><p class="key__name"><kbd>☰</kbd><span data-i18n="pp_tool_style">风格选择</span></p><p class="key__desc" data-i18n="pp_tool_style_d">在 12 套风格间切换。</p></li>
+                    <li class="key"><p class="key__name"><kbd>P</kbd><span data-i18n="pp_tool_pptx">预览 PPTX</span></p><p class="key__desc" data-i18n="pp_tool_pptx_d">逐页预览，复制导出提示词。</p></li>
+                    <li class="key"><p class="key__name"><kbd>H</kbd><span data-i18n="pp_tool_help">PPT 生成指引</span></p><p class="key__desc" data-i18n="pp_tool_help_d">查看导出方式和环境要求。</p></li>
+                    <li class="key"><p class="key__name"><kbd>F</kbd><span data-i18n="pp_tool_full">全屏</span></p><p class="key__desc" data-i18n="pp_tool_full_d">用方向键翻页。</p></li>
+                    <li class="key"><p class="key__name"><kbd>B</kbd><span data-i18n="pp_tool_fold">收起工具栏</span></p><p class="key__desc" data-i18n="pp_tool_fold_d">保留可移动的迷你条。</p></li>
                 </ul>
             </div>
         </section>
@@ -187,8 +186,7 @@
             <div class="wrap">
                 <div class="install">
                     <div>
-                        <span class="eyebrow" data-i18n="lbl_install">安装</span>
-                        <h2 id="install-title" class="headline" data-i18n="pp_install_title">一条命令装好。</h2>
+                        <h2 id="install-title" class="headline" data-i18n="pp_install_title">安装</h2>
                     </div>
                     <div>
                         <div class="cmd">
@@ -196,13 +194,11 @@
                             <button class="icon-btn copy-btn" type="button" hidden data-copy="install-command" data-i18n="copy_label" data-i18n-attr="aria-label:copy_aria" aria-label="复制安装命令">复制</button>
                         </div>
                         <p class="copy-status" id="copyStatus" role="status" data-success="已复制安装命令" data-failure="请选中命令后手动复制" data-i18n-attr="data-success:copy_success;data-failure:copy_failure"></p>
-                        <p class="note" data-i18n="pres_note">需要 Node.js 18+（npx 安装和导出 PPTX 都用它）。HTML 只用 Python 标准库。也可用 Release zip 或 git clone，见 README。</p>
-                        <dl class="facts">
-                            <div class="facts__row"><dt data-i18n="lbl_for">适合谁</dt><dd data-i18n="pres_for">要做汇报、研究报告或架构说明的人。</dd></div>
-                        </dl>
+                        <p class="note" data-i18n="pres_note">安装与导出 PPTX 需要 Node.js 18+。生成 HTML 仅需 Python 标准库。</p>
                         <p class="links">
                             <a href="https://github.com/topmindspace/topmind-presentation" target="_blank" rel="noopener noreferrer" data-i18n="link_github">GitHub</a>
                             <a href="https://www.npmjs.com/package/@topmindspace/topmind-presentation" target="_blank" rel="noopener noreferrer" data-i18n="link_npm">npm</a>
+                            <a href="https://github.com/topmindspace/topmind-presentation/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="link_latest">最新发布</a>
                             <a href="https://github.com/topmindspace/topmind-presentation/releases" target="_blank" rel="noopener noreferrer" data-i18n="link_releases">Releases</a>
                         </p>
                     </div>
