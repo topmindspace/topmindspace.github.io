@@ -34,21 +34,24 @@ The site uses static HTML, CSS and JavaScript. Chinese is the default language. 
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open the [local preview](http://127.0.0.1:8000/). Run the following checks in a second terminal. The browser test can use an installed Chrome or a Chromium executable specified by `CHROME_BIN`.
+Open the [local preview](http://127.0.0.1:8000/). The commands below test check selection, static content, browser interactions and anonymous links in turn. The browser test starts its own server and uses installed Chrome or Chromium from `CHROME_BIN`.
 
 ```sh
-python3 scripts/check_site.py
+python3 -B scripts/test_check_tier.py
 python3 scripts/check_no_versions.py
-python3 scripts/check_public.py
+python3 scripts/check_site.py
 python3 -m pip install -r scripts/requirements.txt
 python3 -B scripts/check_browser.py
+python3 -B scripts/check_public.py
 ```
 
 ## Maintenance
 
 - Keep [home](index.html) and [presentation](presentation/index.html) copy in sync with [Chinese](i18n/zh.json), [English](i18n/en.json) and the [sitemap](sitemap.xml). Shared styles live in [home.css](assets/css/home.css). Preserve legacy anchors and the redirects under `/tms-skills/`.
-- Browser checks cover both boards, session sources, the gallery banner and interactive links, mobile menu, language, theme and presentation controls. Set `PREVIEW_DIR` to keep screenshots. CI retains previews for seven days and checks plugin links without signing in.
-- GitHub Pages serves the root of `main`. Review the PR and CI before merging and verify the deployed pages signed out. Product repositories maintain version and installation details.
+- `Site checks / check` always tests selection. Drafts use the highest tier required by the entire PR. Plain edits confined to root `README.md`, `README.zh-CN.md` and `AGENTS.md` run `git diff --check` (`docs`). Changes to `robots.txt` or `sitemap.xml` run translation, link and version checks (`static`). Presentation, legacy pages, translations, styles and images also run browser tests (`browser`).
+- Homepage edits, JavaScript, workflows, scripts, tools, additions, deletions, renames, unknown files and uncertain baselines run everything (`full`), including anonymous checks of DSH links on the homepage. So do `ready_for_review`, all non-draft PRs and pushes to `main`. Only superseded draft runs for the same PR are cancelled.
+- Browser tests cover boards, session sources, gallery, navigation, language, theme and presentation controls on mobile and desktop. Set `PREVIEW_DIR` to keep screenshots. CI retains `site-previews` for seven days.
+- GitHub Pages automatically publishes the root of `main`. Before merging, obtain release approval and complete review. Manually confirm that the latest `full` run since marking the PR ready passed and its summary lists the current `main` and PR head as parents. Repeat if either changes. After deployment, check home, changed pages and links signed out. Product repositories maintain installation and version details.
 
 ## Artwork
 
