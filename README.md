@@ -34,24 +34,30 @@ The site uses static HTML, CSS and JavaScript. Chinese is the default language. 
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open the [local preview](http://127.0.0.1:8000/). The commands below test check selection, static content, browser interactions and anonymous links in turn. The browser test starts its own server and uses installed Chrome or Chromium from `CHROME_BIN`.
+Open the [local preview](http://127.0.0.1:8000/). Run the core checks before committing. Before pushing, use `git diff --check origin/main HEAD --` to check the full set of commits.
 
 ```sh
-python3 -B scripts/test_check_tier.py
-python3 scripts/check_no_versions.py
 python3 scripts/check_site.py
+python3 scripts/check_no_versions.py
+git diff --check HEAD --
+```
+
+Before publishing page or interaction changes, run the mobile and desktop browser checks. For external link changes, open the affected destinations signed out before publishing. The commands below run the browser and DSH link checks separately. The browser script starts its own server and uses installed Chrome, Chromium or the browser specified by `CHROME_BIN`. Set `PREVIEW_DIR` to keep screenshots.
+
+```sh
 python3 -m pip install -r scripts/requirements.txt
 python3 -B scripts/check_browser.py
 python3 -B scripts/check_public.py
 ```
 
+`Site checks / check` runs the core checks on pushes and pull requests to `main`. To run the full suite, select the branch and run `Site checks` manually in GitHub Actions. A manual run also checks browser interactions and anonymous DSH links and retains the `site-previews` screenshots for seven days.
+
 ## Maintenance
 
 - Keep [home](index.html) and [presentation](presentation/index.html) copy in sync with [Chinese](i18n/zh.json), [English](i18n/en.json) and the [sitemap](sitemap.xml). Shared styles live in [home.css](assets/css/home.css). Preserve legacy anchors and the redirects under `/tms-skills/`.
-- `Site checks / check` always tests selection. Drafts use the highest tier required by the entire PR. Plain edits confined to root `README.md`, `README.zh-CN.md` and `AGENTS.md` run `git diff --check` (`docs`). Changes to `robots.txt` or `sitemap.xml` run translation, link and version checks (`static`). Presentation, legacy pages, translations, styles and images also run browser tests (`browser`).
-- Homepage edits, JavaScript, workflows, scripts, tools, additions, deletions, renames, unknown files and uncertain baselines run everything (`full`), including anonymous checks of DSH links on the homepage. So do `ready_for_review`, all non-draft PRs and pushes to `main`. Only superseded draft runs for the same PR are cancelled.
-- Browser tests cover boards, session sources, gallery, navigation, language, theme and presentation controls on mobile and desktop. Set `PREVIEW_DIR` to keep screenshots. CI retains `site-previews` for seven days.
-- GitHub Pages automatically publishes the root of `main`. Before merging, obtain release approval and complete review. Manually confirm that the latest `full` run since marking the PR ready passed and its summary lists the current `main` and PR head as parents. Repeat if either changes. After deployment, check home, changed pages and links signed out. Product repositories maintain installation and version details.
+- Work locally or in this repository’s dedicated Codex Cloud environment, as the user chooses. Edit the site from one environment at a time. Before starting or switching environments, verify `origin` and run `git fetch origin main` to get the latest GitHub `main`. On local `main`, run `git merge --ff-only FETCH_HEAD` only when the worktree is clean and the branch is even with or behind GitHub. Preserve and check any uncommitted work or history that is ahead or diverged before proceeding.
+- Edit, commit, push and publish within the user’s authorization. When repository protection permits it, push routine work directly to `main` and use pull requests as needed. Follow the active review and required check rules.
+- A push to `main` immediately triggers the existing GitHub Pages deployment from its root. Before pushing, confirm explicit release approval, verify the content is public and confirm permission to publish the media. After deployment, check the homepage, changed pages and links signed out. Roll back with a new commit, such as `git revert`, and follow the same approval, checks and post-deployment verification. Product repositories maintain installation and version details.
 
 ## Artwork
 

@@ -34,24 +34,30 @@
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-打开[本机预览](http://127.0.0.1:8000/)。以下命令依次运行分级回归、静态检查、浏览器测试和匿名外链验证。浏览器测试自启本地服务，使用已安装的 Chrome 或 `CHROME_BIN` 指定的 Chromium。
+打开[本机预览](http://127.0.0.1:8000/)。提交前运行核心检查。推送前用 `git diff --check origin/main HEAD --` 检查整批提交。
 
 ```sh
-python3 -B scripts/test_check_tier.py
-python3 scripts/check_no_versions.py
 python3 scripts/check_site.py
+python3 scripts/check_no_versions.py
+git diff --check HEAD --
+```
+
+页面或交互改动在发布前跑手机和桌面浏览器检查，外链改动在发布前匿名打开受影响的目标。以下命令可分别运行浏览器和 DSH 外链检查。浏览器脚本自启本地服务，使用已安装的 Chrome、Chromium 或 `CHROME_BIN` 指定的浏览器。用 `PREVIEW_DIR` 保存截图。
+
+```sh
 python3 -m pip install -r scripts/requirements.txt
 python3 -B scripts/check_browser.py
 python3 -B scripts/check_public.py
 ```
 
+`Site checks / check` 在推送 `main` 或向 `main` 提交 PR 时运行核心检查。需要整套检查时，在 GitHub Actions 的 `Site checks` 手动选择要检查的分支并运行。手动运行还会跑浏览器和匿名 DSH 外链检查，并将 `site-previews` 截图保留七天。
+
 ## 维护
 
 - 修改 [首页](index.html) 或 [演示页](presentation/index.html) 时同步更新 [中文](i18n/zh.json)、[英文](i18n/en.json) 和 [站点地图](sitemap.xml)。共享样式在 [home.css](assets/css/home.css)。保留旧锚点和 `/tms-skills/` 跳转。
-- `Site checks / check` 每次都测分级规则，草稿按整批改动取最严一档。只改根目录 `README.md`、`README.zh-CN.md`、`AGENTS.md` 的普通内容时跑 `git diff --check`（`docs`）。改 `robots.txt`、`sitemap.xml` 跑双语、链接和无版本检查（`static`）。演示页、旧入口、翻译、样式和图片另跑浏览器（`browser`）。
-- 首页、JavaScript、工作流、脚本、工具、增删重命名、未知改动或基线不明跑全套（`full`），含匿名验证首页 DSH 外链。转为送审（`ready_for_review`）、非草稿 PR 和 `main` 推送都跑全套。只有同一 PR 的过时草稿运行会被取消。
-- 浏览器覆盖手机和桌面的看板、会话来源、作品集、菜单、语言、主题和演示页操作。用 `PREVIEW_DIR` 保存截图，CI 的 `site-previews` 保留七天。
-- GitHub Pages 自动发布 `main` 根目录。合并前须获上线授权、通过审核，并人工核对送审后最新一次 `full` 已通过，摘要中的两个父提交与当前 `main`、PR head 一致。任一变动都要重跑。部署后匿名核验首页、变更页和外链。安装和版本信息以各产品仓库为准。
+- 由用户选定在本机或本仓专用 Codex Cloud 工作，一次只在一端改站。开工或换端先核对 `origin`，执行 `git fetch origin main` 获取 GitHub 最新 `main`。仅在工作区干净、本地 `main` 与远端一致或仅落后时，在本地 `main` 上执行 `git merge --ff-only FETCH_HEAD`。遇到未提交改动、领先或分叉时先保留现状并核对。
+- 修改、提交、推送和发布都按用户授权执行。仓库保护允许时，日常直接推送 `main`，PR 按需使用。现行审核和必需检查仍须满足。
+- 推送 `main` 会立即触发现有 GitHub Pages 发布 `main` 根目录。推送前确认本次上线已获明确授权，内容可公开，媒体已获公开授权。上线后匿名查回首页、变更页和外链。需要回退时用新提交恢复，例如 `git revert`，按同一授权和检查流程发布并复核。安装和版本信息以各产品仓库为准。
 
 ## 素材来源
 

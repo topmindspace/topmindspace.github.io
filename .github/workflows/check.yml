@@ -4,17 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
-
-# Only drafts share a group. Each review and main run gets its own group.
-concurrency:
-  group: >-
-    site-checks-${{ github.event.pull_request.draft && github.event.action != 'ready_for_review'
-    && format('draft-{0}', github.event.number) || github.run_id }}
-  cancel-in-progress: ${{ github.event.pull_request.draft == true && github.event.action != 'ready_for_review' }}
 
 jobs:
   check:
@@ -22,42 +16,42 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
+      - name: Check diff whitespace
+        env:
+          # Check the entire push. For PRs HEAD^ is the base of the tested merge.
+          DIFF_BASE: ${{ github.event.before || 'HEAD^' }}
+        run: |
+          if [[ "$DIFF_BASE" =~ ^0+$ ]]; then
+            DIFF_BASE=$(git hash-object -t tree /dev/null)
+          fi
+          git diff --check "$DIFF_BASE" HEAD --
+      - name: 双语覆盖、站内链接与旧入口
+        run: python3 scripts/check_site.py
+      - name: 全站无产品版本号
+        run: python3 scripts/check_no_versions.py
+
+  browser-and-links:
+    name: Browser and public links
+    if: github.event_name == 'workflow_dispatch'
+    needs: check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Select checks for this candidate
-        id: plan
-        run: |
-          tier=$(python3 -B scripts/check_tier.py)
-          echo "tier=$tier" >> "$GITHUB_OUTPUT"
-          git log -1 --format="**$tier** · %H%n%nParents · %P" >> "$GITHUB_STEP_SUMMARY"
-      - name: Test check selection
-        run: python3 -B scripts/test_check_tier.py
-      - name: Check documentation whitespace
-        if: steps.plan.outputs.tier == 'docs'
-        run: git diff --check HEAD^1 HEAD --
-      - name: 全站无产品版本号
-        if: steps.plan.outputs.tier != 'docs'
-        run: python3 scripts/check_no_versions.py
-      - name: 双语覆盖、站内链接与旧入口
-        if: steps.plan.outputs.tier != 'docs'
-        run: python3 scripts/check_site.py
       - name: Install browser test driver
-        if: steps.plan.outputs.tier == 'browser' || steps.plan.outputs.tier == 'full'
         run: python3 -m pip install -r scripts/requirements.txt
       - name: Mobile and desktop interactions
-        if: steps.plan.outputs.tier == 'browser' || steps.plan.outputs.tier == 'full'
         env:
           PREVIEW_DIR: ${{ runner.temp }}/previews
         run: python3 -B scripts/check_browser.py
       - uses: actions/upload-artifact@v4
-        if: steps.plan.outputs.tier == 'browser' || steps.plan.outputs.tier == 'full'
         with:
           name: site-previews
           path: ${{ runner.temp }}/previews
           retention-days: 7
           if-no-files-found: error
       - name: Check public DSH links anonymously
-        if: steps.plan.outputs.tier == 'full'
         run: python3 -B scripts/check_public.py
